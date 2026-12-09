@@ -15,6 +15,7 @@ class BannerDto {
   @AppActionTypeConvertor()
   final AppActionType actionType;
   final bool? authRequired;
+  final bool? isPremium;
 
   BannerDto({
     required this.id,
@@ -22,6 +23,7 @@ class BannerDto {
     this.url,
     required this.actionType,
     this.authRequired,
+    this.isPremium,
   });
 
   factory BannerDto.fromJson(Map<String, dynamic> json) =>
@@ -35,5 +37,6 @@ class BannerDto {
         url: url,
         actionType: actionType,
         authRequired: authRequired ?? false,
+        isPremiumOnly: isPremium ?? false,
       );
 }
