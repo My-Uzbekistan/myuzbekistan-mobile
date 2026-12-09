@@ -4,12 +4,13 @@ import 'package:component_res/component_res.dart';
 import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
-import 'package:shared/shared.dart';
+import 'package:shared/shared.dart' hide Toast;
 import 'package:travel/src/core/extension.dart';
 import 'package:travel/src/di/injection.dart';
 import 'package:travel/src/pages/gift/bloc/gift_bloc.dart';
 import 'package:travel/src/pages/notifications/notification_count_bloc/notification_count_cubit.dart';
 import 'package:travel/src/pages/onboarding/bloc/onboarding_bloc.dart';
+import 'package:travel/src/premium/widgets/premium_alert_dialog.dart';
 
 import '../home_bloc/home_bloc.dart';
 import 'widget/home_hero_header.dart';
@@ -276,11 +277,25 @@ class HomeScreen extends HookWidget {
 String _categoryName(HomeBlocDataState data, int id) =>
     data.categories.where((c) => c.id == id).firstOrNull?.name ?? "";
 
-void _openBanner(BuildContext context, BannerItem banner) {
-  if (banner.authRequired &&
+Future<void> _openBanner(BuildContext context, BannerItem banner) async {
+  if ((banner.authRequired || banner.isPremiumOnly) &&
       getIt<SecurityStorage>().getAccessToken() == null) {
     context.more.pushAuthPage();
     return;
+  }
+
+  if (banner.isPremiumOnly) {
+    try {
+      final status = await getIt<PremiumRepository>().status();
+      if (!context.mounted) return;
+      if (!status.isPremium) {
+        PremiumAlertDialog.showPremiumRequired(context);
+        return;
+      }
+    } catch (e) {
+      if (context.mounted) Toast.showToast(e.toString());
+      return;
+    }
   }
 
   context.openAction(

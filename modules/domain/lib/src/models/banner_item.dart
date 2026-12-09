@@ -6,6 +6,7 @@ class BannerItem {
   final String? url;
   final AppActionType actionType;
   final bool authRequired;
+  final bool isPremiumOnly;
 
   const BannerItem({
     required this.id,
@@ -13,5 +14,6 @@ class BannerItem {
     this.url,
     this.actionType = AppActionType.inner,
     this.authRequired = false,
+    this.isPremiumOnly = false,
   });
 }
