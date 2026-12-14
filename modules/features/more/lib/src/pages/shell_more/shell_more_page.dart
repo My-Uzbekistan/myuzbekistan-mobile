@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:component_res/component_res.dart';
+import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:more/src/core/extension.dart';
 import 'package:more/src/core/settings_bloc/app_settings_bloc.dart';
@@ -11,7 +12,9 @@ import '../../di/injection.dart';
 import '../profile_page/bloc/profile_bloc.dart';
 import 'bloc/more_bloc.dart';
 import 'widgets/nearby_places_switch.dart';
+import 'widgets/profile/coin_market_card.dart';
 import 'widgets/profile/premium_section.dart';
+import 'widgets/profile/profile_promo_carousel.dart';
 import 'widgets/profile/profile_header.dart';
 import 'widgets/profile/profile_settings_cell.dart';
 
@@ -126,23 +129,36 @@ class ShellMorePage extends HookWidget {
                       child: Column(
                         spacing: 16,
                         children: [
-                          if (showPremiumBanner)
-                            PremiumSection(
-                              isPremium: isPremium,
-                              activeUntil: moreState.premiumStatus?.endDate,
-                              onTap:
-                                  () => context.pushType(
-                                    isPremium
-                                        ? AppNavPath.travel.premiumCancelPage
-                                        : AppNavPath
-                                            .travel
-                                            .premiumOnboardingPage,
-                                    extra:
+                          ProfilePromoCarousel(
+                            pages: [
+                              if (showPremiumBanner)
+                                PremiumSection(
+                                  isPremium: isPremium,
+                                  activeUntil: moreState.premiumStatus?.endDate,
+                                  onTap:
+                                      () => context.pushType(
                                         isPremium
-                                            ? moreState.premiumStatus
-                                            : null,
-                                  ),
-                            ),
+                                            ? AppNavPath.travel.premiumCancelPage
+                                            : AppNavPath
+                                                .travel
+                                                .premiumOnboardingPage,
+                                        extra:
+                                            isPremium
+                                                ? moreState.premiumStatus
+                                                : null,
+                                      ),
+                                ),
+                              BlocBuilder<CoinBalanceCubit, int>(
+                                builder:
+                                    (context, balance) => CoinMarketCard(
+                                      balance: balance,
+                                      onTap:
+                                          () =>
+                                              context.more.pushCoinMarketPage(),
+                                    ),
+                              ),
+                            ],
+                          ),
 
                           Column(
                             spacing: 12,

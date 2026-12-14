@@ -1740,6 +1740,12 @@ abstract class FeatureTravelLocalizations {
   /// In ru, this message translates to:
   /// **'Нажмите на сердечко, чтобы сохранить место'**
   String get favorites_empty_message;
+
+  /// No description provided for @coinBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'Баланс коинов'**
+  String get coinBalance;
 }
 
 class _FeatureTravelLocalizationsDelegate

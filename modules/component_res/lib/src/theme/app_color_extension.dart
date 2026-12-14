@@ -177,6 +177,12 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
               b.aqiModerateLabel,
       aqiHazardous:
           Color.lerp(a.aqiHazardous, b.aqiHazardous, t) ?? b.aqiHazardous,
+      coin: Color.lerp(a.coin, b.coin, t) ?? b.coin,
+      coinLight: Color.lerp(a.coinLight, b.coinLight, t) ?? b.coinLight,
+      coinDark: Color.lerp(a.coinDark, b.coinDark, t) ?? b.coinDark,
+      coinSurface:
+          Color.lerp(a.coinSurface, b.coinSurface, t) ?? b.coinSurface,
+      coinGlow: Color.lerp(a.coinGlow, b.coinGlow, t) ?? b.coinGlow,
     );
   }
 

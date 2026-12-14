@@ -25,6 +25,13 @@ import '../pages/profile_page/pages/change_locale.dart';
 import '../pages/profile_page/pages/change_theme_page.dart';
 import '../pages/shell_more/pages/emergancy_contacts.dart';
 import '../pages/web_view/web_view_page.dart';
+import '../pages/coin/coin_coupon_detail/coin_coupon_detail_page.dart';
+import '../pages/coin/coin_coupons/bloc/coin_coupons_bloc.dart';
+import '../pages/coin/coin_coupons/coin_coupons_page.dart';
+import '../pages/coin/coin_market/bloc/coin_market_bloc.dart';
+import '../pages/coin/coin_market/coin_market_page.dart';
+import '../pages/coin/coin_product/bloc/coin_product_bloc.dart';
+import '../pages/coin/coin_product/coin_product_page.dart';
 import '../pages/shell_more/shell_more_page.dart';
 
 mixin FeatureMoreRouter {
@@ -263,6 +270,64 @@ mixin FeatureMoreRouter {
       pageBuilder:
           (context, state) => buildSlideTransitionPage(
             child: AboutInfoPage(moreItem: state.extra as MoreItem),
+            context: context,
+            state: state,
+          ),
+    ),
+    GoRoute(
+      path: AppNavPath.more.coinMarket.path,
+      name: AppNavPath.more.coinMarket.name,
+      pageBuilder:
+          (context, state) => buildSlideTransitionPage(
+            child: BlocProvider(
+              create:
+                  (ctx) => getIt<CoinMarketBloc>()..add(CoinMarketEvent.load()),
+              child: const CoinMarketPage(),
+            ),
+            context: context,
+            state: state,
+          ),
+    ),
+    GoRoute(
+      path: AppNavPath.more.coinProduct.path,
+      name: AppNavPath.more.coinProduct.name,
+      pageBuilder: (context, state) {
+        final productId =
+            parseInt(state.uri.queryParameters["productId"]) ?? 0;
+        return buildSlideTransitionPage(
+          child: BlocProvider(
+            create:
+                (ctx) =>
+                    getIt<CoinProductBloc>()
+                      ..add(CoinProductEvent.load(productId: productId)),
+            child: CoinProductPage(productId: productId),
+          ),
+          context: context,
+          state: state,
+        );
+      },
+    ),
+    GoRoute(
+      path: AppNavPath.more.coinCoupons.path,
+      name: AppNavPath.more.coinCoupons.name,
+      pageBuilder:
+          (context, state) => buildSlideTransitionPage(
+            child: BlocProvider(
+              create:
+                  (ctx) =>
+                      getIt<CoinCouponsBloc>()..add(CoinCouponsEvent.load()),
+              child: const CoinCouponsPage(),
+            ),
+            context: context,
+            state: state,
+          ),
+    ),
+    GoRoute(
+      path: AppNavPath.more.coinCouponDetail.path,
+      name: AppNavPath.more.coinCouponDetail.name,
+      pageBuilder:
+          (context, state) => buildSlideTransitionPage(
+            child: CoinCouponDetailPage(coupon: state.extra as CoinCoupon),
             context: context,
             state: state,
           ),

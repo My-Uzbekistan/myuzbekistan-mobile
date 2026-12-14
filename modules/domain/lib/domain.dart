@@ -30,3 +30,5 @@ export 'src/museum/museum.dart';
 export 'src/devices/devices.dart';
 
 export 'src/search/search.dart';
+
+export 'src/coin/coin.dart';

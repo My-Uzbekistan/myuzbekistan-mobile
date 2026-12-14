@@ -965,4 +965,7 @@ class FeatureTravelLocalizationsRu extends FeatureTravelLocalizations {
   @override
   String get favorites_empty_message =>
       'Нажмите на сердечко, чтобы сохранить место';
+
+  @override
+  String get coinBalance => 'Баланс коинов';
 }

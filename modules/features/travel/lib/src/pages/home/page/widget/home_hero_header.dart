@@ -32,6 +32,7 @@ class HomeHeader extends StatelessWidget {
     this.onRegionTap,
     this.onNotificationTap,
     this.onGiftTap,
+    this.onCoinTap,
     this.onSearchTap,
     this.onQrTap,
     this.onFavoriteTap,
@@ -54,6 +55,7 @@ class HomeHeader extends StatelessWidget {
   final VoidCallback? onRegionTap;
   final VoidCallback? onNotificationTap;
   final VoidCallback? onGiftTap;
+  final VoidCallback? onCoinTap;
   final VoidCallback? onSearchTap;
   final VoidCallback? onQrTap;
   final VoidCallback? onFavoriteTap;
@@ -70,6 +72,7 @@ class HomeHeader extends StatelessWidget {
       onRegionTap: onRegionTap,
       onNotificationTap: onNotificationTap,
       onGiftTap: onGiftTap,
+      onCoinTap: onCoinTap,
     );
     final metricsRow = Row(
       children: [

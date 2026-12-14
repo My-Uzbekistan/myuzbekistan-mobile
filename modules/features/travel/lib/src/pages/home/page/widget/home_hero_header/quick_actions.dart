@@ -61,12 +61,13 @@ class _QuickActionContent extends StatelessWidget {
         SizedBox(
           width: 24,
           height: 24,
-          child: isNetworkIcon
-              ? AppNetworkImage(action.iconPath, fit: BoxFit.contain)
-              : action.iconPath.toSvgImage(
-                  fit: BoxFit.contain,
-                  tintColor: context.appColors.service.onMedia,
-                ),
+          child:
+              isNetworkIcon
+                  ? AppNetworkImage(action.iconPath, fit: BoxFit.contain)
+                  : action.iconPath.toSvgImage(
+                    fit: BoxFit.contain,
+                    tintColor: context.appColors.service.onMedia,
+                  ),
         ),
         const SizedBox(height: 8),
         Text(

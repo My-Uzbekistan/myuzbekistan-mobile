@@ -948,6 +948,240 @@ abstract class FeatureMoreLocalizations {
   /// In ru, this message translates to:
   /// **'Неверный PIN-код'**
   String get pin_invalid;
+
+  /// No description provided for @coinBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'Баланс коинов'**
+  String get coinBalance;
+
+  /// No description provided for @coinMarketTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Coin Market'**
+  String get coinMarketTitle;
+
+  /// No description provided for @coinMarketCardSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обменивайте коины на подписки и купоны'**
+  String get coinMarketCardSubtitle;
+
+  /// No description provided for @coinMarketCardAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'В магазин'**
+  String get coinMarketCardAction;
+
+  /// No description provided for @coinMyCoupons.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мои купоны'**
+  String get coinMyCoupons;
+
+  /// No description provided for @coinHowToEarn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Коины начисляются за поездки, покупки и активность в приложении'**
+  String get coinHowToEarn;
+
+  /// No description provided for @coinYourBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ваш баланс'**
+  String get coinYourBalance;
+
+  /// No description provided for @coinCategoryAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все'**
+  String get coinCategoryAll;
+
+  /// No description provided for @coinCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'{category, select, subscription{Подписки} food{Еда} travel{Путешествия} shopping{Покупки} entertainment{Развлечения} other{}}'**
+  String coinCategory(String category);
+
+  /// No description provided for @coinProductsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'В этом разделе пока нет товаров'**
+  String get coinProductsEmpty;
+
+  /// No description provided for @coinOutOfStock.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет в наличии'**
+  String get coinOutOfStock;
+
+  /// No description provided for @coinLeftCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Осталось {count}'**
+  String coinLeftCount(Object count);
+
+  /// No description provided for @coinAboutProduct.
+  ///
+  /// In ru, this message translates to:
+  /// **'О купоне'**
+  String get coinAboutProduct;
+
+  /// No description provided for @coinTerms.
+  ///
+  /// In ru, this message translates to:
+  /// **'Условия использования'**
+  String get coinTerms;
+
+  /// No description provided for @coinValidity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Действует {days} дн. после покупки'**
+  String coinValidity(Object days);
+
+  /// No description provided for @coinBuy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Купить'**
+  String get coinBuy;
+
+  /// No description provided for @coinTotal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итого'**
+  String get coinTotal;
+
+  /// No description provided for @coinNotEnough.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не хватает {amount} коинов'**
+  String coinNotEnough(Object amount);
+
+  /// No description provided for @coinPurchaseConfirmTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите покупку'**
+  String get coinPurchaseConfirmTitle;
+
+  /// No description provided for @coinPurchaseConfirmMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'За «{title}» × {quantity} с баланса спишется {total} коинов'**
+  String coinPurchaseConfirmMessage(String title, int quantity, String total);
+
+  /// No description provided for @coinConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердить'**
+  String get coinConfirm;
+
+  /// No description provided for @coinPurchaseSuccessTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Купон ваш!'**
+  String get coinPurchaseSuccessTitle;
+
+  /// No description provided for @coinPurchaseSuccessMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Промокод сохранён в разделе «Мои купоны»'**
+  String get coinPurchaseSuccessMessage;
+
+  /// No description provided for @coinShowCoupon.
+  ///
+  /// In ru, this message translates to:
+  /// **'Посмотреть купон'**
+  String get coinShowCoupon;
+
+  /// No description provided for @coinContinueShopping.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продолжить покупки'**
+  String get coinContinueShopping;
+
+  /// No description provided for @coinErrorInsufficient.
+  ///
+  /// In ru, this message translates to:
+  /// **'Недостаточно коинов'**
+  String get coinErrorInsufficient;
+
+  /// No description provided for @coinErrorOutOfStock.
+  ///
+  /// In ru, this message translates to:
+  /// **'Товар закончился'**
+  String get coinErrorOutOfStock;
+
+  /// No description provided for @coinCouponsActive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Активные'**
+  String get coinCouponsActive;
+
+  /// No description provided for @coinCouponsArchive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Архив'**
+  String get coinCouponsArchive;
+
+  /// No description provided for @coinCouponsEmptyTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Купонов нет'**
+  String get coinCouponsEmptyTitle;
+
+  /// No description provided for @coinCouponsEmptyMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Получите первый купон в Coin Market'**
+  String get coinCouponsEmptyMessage;
+
+  /// No description provided for @coinGoToMarket.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перейти в Coin Market'**
+  String get coinGoToMarket;
+
+  /// No description provided for @coinCouponStatus.
+  ///
+  /// In ru, this message translates to:
+  /// **'{status, select, active{Активен} used{Использован} expired{Истёк} other{}}'**
+  String coinCouponStatus(String status);
+
+  /// No description provided for @coinValidUntil.
+  ///
+  /// In ru, this message translates to:
+  /// **'Действует до {date}'**
+  String coinValidUntil(Object date);
+
+  /// No description provided for @coinPromoCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Промокод'**
+  String get coinPromoCode;
+
+  /// No description provided for @coinCopy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копировать'**
+  String get coinCopy;
+
+  /// No description provided for @coinCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Промокод скопирован'**
+  String get coinCopied;
+
+  /// No description provided for @coinPurchasedAt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата покупки: {date}'**
+  String coinPurchasedAt(Object date);
+
+  /// No description provided for @coinPrice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цена'**
+  String get coinPrice;
 }
 
 class _FeatureMoreLocalizationsDelegate

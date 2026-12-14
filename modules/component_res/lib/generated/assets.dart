@@ -13,6 +13,7 @@ class Assets {
   static const $AssetsGenLogo logo = $AssetsGenLogo();
   static const $AssetsGenMapStyle mapStyle = $AssetsGenMapStyle();
   static const $AssetsGenPng png = $AssetsGenPng();
+  static const $AssetsGenRive rive = $AssetsGenRive();
   static const $AssetsGenSplash splash = $AssetsGenSplash();
   static const $AssetsGenSvg svg = $AssetsGenSvg();
 }
@@ -237,6 +238,12 @@ class $AssetsGenMapStyle {
   const $AssetsGenMapStyle();
 
   final String nightTheme = 'packages/component_res/assets/map_style/night_theme.json';
+}
+
+class $AssetsGenRive {
+  const $AssetsGenRive();
+
+  final String coinSpin = 'packages/component_res/assets/rive/coin_spin.riv';
 }
 
 class $AssetsGenFlags {

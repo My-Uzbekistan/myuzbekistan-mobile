@@ -478,4 +478,154 @@ class FeatureMoreLocalizationsEn extends FeatureMoreLocalizations {
 
   @override
   String get pin_invalid => 'Invalid PIN';
+
+  @override
+  String get coinBalance => 'Coin balance';
+
+  @override
+  String get coinMarketTitle => 'Coin Market';
+
+  @override
+  String get coinMarketCardSubtitle =>
+      'Exchange coins for subscriptions and coupons';
+
+  @override
+  String get coinMarketCardAction => 'Open store';
+
+  @override
+  String get coinMyCoupons => 'My coupons';
+
+  @override
+  String get coinHowToEarn =>
+      'Coins are earned for trips, purchases and activity in the app';
+
+  @override
+  String get coinYourBalance => 'Your balance';
+
+  @override
+  String get coinCategoryAll => 'All';
+
+  @override
+  String coinCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'subscription': 'Subscriptions',
+      'food': 'Food',
+      'travel': 'Travel',
+      'shopping': 'Shopping',
+      'entertainment': 'Entertainment',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get coinProductsEmpty => 'No products in this section yet';
+
+  @override
+  String get coinOutOfStock => 'Sold out';
+
+  @override
+  String coinLeftCount(Object count) {
+    return '$count left';
+  }
+
+  @override
+  String get coinAboutProduct => 'About the coupon';
+
+  @override
+  String get coinTerms => 'Terms of use';
+
+  @override
+  String coinValidity(Object days) {
+    return 'Valid for $days days after purchase';
+  }
+
+  @override
+  String get coinBuy => 'Buy';
+
+  @override
+  String get coinTotal => 'Total';
+
+  @override
+  String coinNotEnough(Object amount) {
+    return '$amount more coins needed';
+  }
+
+  @override
+  String get coinPurchaseConfirmTitle => 'Confirm purchase';
+
+  @override
+  String coinPurchaseConfirmMessage(String title, int quantity, String total) {
+    return '$total coins will be charged for “$title” × $quantity';
+  }
+
+  @override
+  String get coinConfirm => 'Confirm';
+
+  @override
+  String get coinPurchaseSuccessTitle => 'The coupon is yours!';
+
+  @override
+  String get coinPurchaseSuccessMessage =>
+      'The promo code is saved in “My coupons”';
+
+  @override
+  String get coinShowCoupon => 'View coupon';
+
+  @override
+  String get coinContinueShopping => 'Continue shopping';
+
+  @override
+  String get coinErrorInsufficient => 'Not enough coins';
+
+  @override
+  String get coinErrorOutOfStock => 'The product is sold out';
+
+  @override
+  String get coinCouponsActive => 'Active';
+
+  @override
+  String get coinCouponsArchive => 'Archive';
+
+  @override
+  String get coinCouponsEmptyTitle => 'No coupons';
+
+  @override
+  String get coinCouponsEmptyMessage => 'Get your first coupon in Coin Market';
+
+  @override
+  String get coinGoToMarket => 'Go to Coin Market';
+
+  @override
+  String coinCouponStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'active': 'Active',
+      'used': 'Used',
+      'expired': 'Expired',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String coinValidUntil(Object date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get coinPromoCode => 'Promo code';
+
+  @override
+  String get coinCopy => 'Copy';
+
+  @override
+  String get coinCopied => 'Promo code copied';
+
+  @override
+  String coinPurchasedAt(Object date) {
+    return 'Purchased on $date';
+  }
+
+  @override
+  String get coinPrice => 'Price';
 }

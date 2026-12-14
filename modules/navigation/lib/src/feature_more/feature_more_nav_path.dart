@@ -71,6 +71,24 @@ class _FeatureMoreNavPath {
   AppNavPath get checkPin =>
       _NavPathImpl(name: "feature_more_check_pin", path: "/checkPin");
 
+  AppNavPath get coinMarket =>
+      _NavPathImpl(name: "feature_more_coin_market", path: "/coinMarket");
+
+  AppNavPath get coinProduct =>
+      _NavPathImpl(name: "feature_more_coin_product", path: "/coinProduct");
+
+  AppNavPath get coinCoupons => _NavPathImpl(
+    name: "feature_more_coin_coupons",
+    path: "/coinCoupons",
+    authRequired: true,
+  );
+
+  AppNavPath get coinCouponDetail => _NavPathImpl(
+    name: "feature_more_coin_coupon_detail",
+    path: "/coinCouponDetail",
+    authRequired: true,
+  );
+
   AppNavPath get forceUpdate =>
       _NavPathImpl(name: "feature_more_force_update", path: "/forceUpdate");
 
@@ -93,5 +111,9 @@ class _FeatureMoreNavPath {
     pinCodePage,
     checkPin,
     forceUpdate,
+    coinMarket,
+    coinProduct,
+    coinCoupons,
+    coinCouponDetail,
   ];
 }

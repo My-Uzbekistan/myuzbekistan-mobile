@@ -940,4 +940,7 @@ class FeatureTravelLocalizationsUz extends FeatureTravelLocalizations {
   @override
   String get favorites_empty_message =>
       'Yoqqan joyni saqlash uchun yurakchani bosing';
+
+  @override
+  String get coinBalance => 'Coin balansi';
 }

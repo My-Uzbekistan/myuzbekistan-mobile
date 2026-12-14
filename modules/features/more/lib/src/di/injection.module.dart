@@ -14,6 +14,12 @@ import 'package:more/src/core/settings_bloc/app_settings_bloc.dart' as _i830;
 import 'package:more/src/pages/auth/auth_phone/bloc/auth_phone_bloc.dart'
     as _i396;
 import 'package:more/src/pages/auth/bloc/auth_bloc.dart' as _i221;
+import 'package:more/src/pages/coin/coin_coupons/bloc/coin_coupons_bloc.dart'
+    as _i494;
+import 'package:more/src/pages/coin/coin_market/bloc/coin_market_bloc.dart'
+    as _i242;
+import 'package:more/src/pages/coin/coin_product/bloc/coin_product_bloc.dart'
+    as _i649;
 import 'package:more/src/pages/devices/bloc/devices_bloc.dart' as _i286;
 import 'package:more/src/pages/edit_profile/bloc/edit_profile_bloc.dart'
     as _i782;
@@ -52,6 +58,12 @@ class MorePackageModule extends _i526.MicroPackageModule {
         ));
     gh.factory<_i830.AppSettingsBloc>(
         () => _i830.AppSettingsBloc(gh<_i494.AppPreference>()));
+    gh.factory<_i494.CoinCouponsBloc>(
+        () => _i494.CoinCouponsBloc(gh<_i494.CoinRepository>()));
+    gh.factory<_i242.CoinMarketBloc>(
+        () => _i242.CoinMarketBloc(gh<_i494.CoinRepository>()));
+    gh.factory<_i649.CoinProductBloc>(
+        () => _i649.CoinProductBloc(gh<_i494.CoinRepository>()));
     gh.factory<_i119.ProfileBloc>(() => _i119.ProfileBloc(
           gh<_i494.SecurityStorage>(),
           gh<_i494.AppStatusChangeListeners>(),

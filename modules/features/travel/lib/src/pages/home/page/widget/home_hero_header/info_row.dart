@@ -7,6 +7,7 @@ class _InfoRow extends StatelessWidget {
     required this.onRegionTap,
     required this.onNotificationTap,
     this.onGiftTap,
+    this.onCoinTap,
   });
 
   final String regionName;
@@ -15,6 +16,7 @@ class _InfoRow extends StatelessWidget {
   final VoidCallback? onRegionTap;
   final VoidCallback? onNotificationTap;
   final VoidCallback? onGiftTap;
+  final VoidCallback? onCoinTap;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +73,24 @@ class _InfoRow extends StatelessWidget {
             ),
           ),
         ),
+
+        if (onCoinTap != null)
+          Padding(
+            padding: const EdgeInsets.only(left: 8),
+            child: GlassFade(
+              child: BlocBuilder<CoinBalanceCubit, int>(
+                builder:
+                    (context, balance) => CoinBalanceChip(
+                      balance: balance,
+                      height: 44,
+                      style: CoinBalanceChipStyle.media,
+                      animated: true,
+                      semanticsLabel: context.localization.coinBalance,
+                      onTap: onCoinTap,
+                    ),
+              ),
+            ),
+          ),
 
         if (onGiftTap != null)
           BlocSelector<GiftBloc, GiftBlocState, bool>(

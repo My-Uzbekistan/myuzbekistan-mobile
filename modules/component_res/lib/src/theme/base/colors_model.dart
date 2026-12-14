@@ -168,6 +168,11 @@ class AccentColors {
   final Color giftSurface;
   final Color aqiModerateLabel;
   final Color aqiHazardous;
+  final Color coin;
+  final Color coinLight;
+  final Color coinDark;
+  final Color coinSurface;
+  final Color coinGlow;
 
   AccentColors({
     required this.premium,
@@ -182,6 +187,11 @@ class AccentColors {
     required this.giftSurface,
     required this.aqiModerateLabel,
     required this.aqiHazardous,
+    required this.coin,
+    required this.coinLight,
+    required this.coinDark,
+    required this.coinSurface,
+    required this.coinGlow,
   });
 }
 

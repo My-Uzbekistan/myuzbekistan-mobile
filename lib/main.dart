@@ -131,6 +131,7 @@ class _MyAppState extends State<MyApp> {
           BlocProvider(
             create: (context) => getIt<AiGuideCubit>(),
           ),
+          BlocProvider.value(value: getIt<CoinBalanceCubit>()),
         ],
         child: BlocBuilder<AppSettingsBloc, AppSettingsBlocState>(
           builder: (context, state) {

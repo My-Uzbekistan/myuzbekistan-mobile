@@ -1,7 +1,9 @@
 import 'package:component_res/component_res.dart';
+import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:more/src/core/extension.dart';
 import 'package:navigation/navigation.dart';
+import 'package:shared/shared.dart';
 
 import 'profile_avatar_large.dart';
 
@@ -94,42 +96,58 @@ class ProfileHeader extends StatelessWidget {
                   ),
                 )
               else
-                GestureDetector(
-                  onTap: () => context.more.pushEditProfilePage(),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      color: context.appColors.background.elevation2Alt,
-                      borderRadius: BorderRadius.circular(32),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: 8,
-                      children: [
-                        SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: ColorFiltered(
-                            colorFilter: ColorFilter.mode(
-                              context.appColors.textIconColor.primary,
-                              BlendMode.srcIn,
-                            ),
-                            child: Assets.svg.iconEditPen.svg(),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 8,
+                  children: [
+                    _editButton(context),
+                    BlocBuilder<CoinBalanceCubit, int>(
+                      builder:
+                          (context, balance) => CoinBalanceChip(
+                            balance: balance,
+                            height: 30,
+                            semanticsLabel: context.localization.coinBalance,
+                            onTap: () => context.more.pushCoinMarketPage(),
                           ),
-                        ),
-                        Text(context.localization.edit).labelSm(
-                          color: context.appColors.textIconColor.primary,
-                        ),
-                      ],
                     ),
-                  ),
+                  ],
                 ),
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _editButton(BuildContext context) {
+    return GestureDetector(
+      onTap: () => context.more.pushEditProfilePage(),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+        decoration: BoxDecoration(
+          color: context.appColors.background.elevation2Alt,
+          borderRadius: BorderRadius.circular(32),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 8,
+          children: [
+            SizedBox(
+              width: 16,
+              height: 16,
+              child: ColorFiltered(
+                colorFilter: ColorFilter.mode(
+                  context.appColors.textIconColor.primary,
+                  BlendMode.srcIn,
+                ),
+                child: Assets.svg.iconEditPen.svg(),
+              ),
+            ),
+            Text(
+              context.localization.edit,
+            ).labelSm(color: context.appColors.textIconColor.primary),
+          ],
+        ),
       ),
     );
   }
