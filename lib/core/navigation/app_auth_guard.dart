@@ -9,7 +9,13 @@ abstract class AppAuthGuard {
     if (!_authRequired(state)) return null;
     if (getIt<SecurityStorage>().getAccessToken() != null) return null;
 
-    return "${AppNavPath.more.authPage.path}?slideAlign=vertical";
+    return Uri(
+      path: AppNavPath.more.authPage.path,
+      queryParameters: {
+        "slideAlign": "vertical",
+        if (state.extra == null) "redirect": state.uri.toString(),
+      },
+    ).toString();
   }
 
   static bool _authRequired(GoRouterState state) {

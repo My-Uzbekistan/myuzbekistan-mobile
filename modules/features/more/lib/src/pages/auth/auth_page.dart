@@ -16,7 +16,9 @@ import 'package:shared/shared.dart';
 import 'bloc/auth_bloc.dart';
 
 class AuthPage extends StatefulWidget {
-  const AuthPage({super.key});
+  const AuthPage({super.key, this.redirect});
+
+  final String? redirect;
 
   @override
   State<AuthPage> createState() => _AuthPageState();
@@ -55,10 +57,16 @@ class _AuthPageState extends State<AuthPage>
 
     completer?.future.then((result) {
       if (result) {
-        GlobalHandler().refreshListener?.call();
+        _completeAuth();
         authBlock?.add(AuthEvent.setFireBaseToken());
       }
     });
+  }
+
+  void _completeAuth() {
+    GlobalHandler()
+      ..redirectAfterAuth = widget.redirect
+      ..refreshListener?.call();
   }
 
   @override
@@ -97,7 +105,7 @@ class _AuthPageState extends State<AuthPage>
             child: BlocConsumer<AuthBlock, AuthState>(
               listener: (previous, current) {
                 if (current is AuthSuccessState) {
-                  GlobalHandler().refreshListener?.call();
+                  _completeAuth();
                 }
               },
               builder: (context, state) {
@@ -177,8 +185,7 @@ class _AuthPageState extends State<AuthPage>
                                   context.localization.continueWithApple,
                               iconColorFiltered: false,
                               type: ActionButtonType.secondary,
-                              containerColor:
-                                  context.appColors.service.onMedia,
+                              containerColor: context.appColors.service.onMedia,
                               disableContainerColor:
                                   context.appColors.service.onMedia,
                               contentColor: context.appColors.service.scrim,

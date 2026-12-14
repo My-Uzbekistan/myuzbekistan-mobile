@@ -126,7 +126,9 @@ mixin FeatureMoreRouter {
         final slideAlign = state.uri.queryParameters["slideAlign"];
         final child = BlocProvider(
           create: (context) => getIt<AuthBlock>(),
-          child: AuthPage(),
+          child: AuthPage(
+            redirect: parseString(state.uri.queryParameters["redirect"]),
+          ),
         );
 
         // Til tanlash / birinchi ochilish oqimida (slideAlign yo'q) — butun

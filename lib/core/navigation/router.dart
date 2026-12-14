@@ -17,8 +17,6 @@ import 'package:uzbekistan_travel/core/navigation/shells/root_shell.dart';
 import 'package:uzbekistan_travel/presentaion/error/page_not_found_page.dart';
 import 'package:uzbekistan_travel/presentaion/splash.dart';
 
-
-
 part 'home_shell_route.dart';
 
 final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
@@ -60,8 +58,14 @@ class InvisiblePage extends HookWidget {
   Widget build(BuildContext context) {
     useEffect(() {
       getIt<CoinCubit>().refresh();
+      final redirect = GlobalHandler().redirectAfterAuth;
+      GlobalHandler().redirectAfterAuth = null;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         appRootNavigatorKey.currentContext?.travel.goMain();
+        if (redirect == null) return;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          appRootNavigatorKey.currentContext?.push(redirect);
+        });
       });
       return null;
     }, const []);
