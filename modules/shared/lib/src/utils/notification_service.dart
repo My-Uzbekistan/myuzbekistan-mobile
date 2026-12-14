@@ -3,13 +3,10 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:domain/domain.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared/shared.dart';
 import 'package:uzbekistan_travel/di/injection.dart';
-
-/// Notification Service singleton
-///
 
 class NotificationService {
   NotificationService._privateConstructor();
@@ -62,7 +59,6 @@ class NotificationService {
     debugPrint("ThreadId: ${message.threadId}");
     debugPrint("TTL: ${message.ttl}");
 
-    // Notification qismi
     if (message.notification != null) {
       final n = message.notification!;
       debugPrint("Notification:");
@@ -71,7 +67,6 @@ class NotificationService {
       debugPrint("  Android Channel: ${n.android?.channelId}");
       debugPrint("  Apple Subtitle: ${n.apple?.subtitle}");
     }
-    // Data qismi
     if (message.data.isNotEmpty) {
       debugPrint("Data:");
       message.data.forEach((key, value) {
@@ -80,24 +75,24 @@ class NotificationService {
     }
   }
 
-  void listenNotification({
+  Future<void> listenNotification({
     required void Function(RemoteMessage) onOpened,
-  }) {
+  }) async {
     void open(RemoteMessage message) {
       logRemoteMessage(message);
       onOpened(message);
     }
 
-    _prepareForegroundDisplay(open);
+    FirebaseMessaging.onMessageOpenedApp.listen(open);
     FirebaseMessaging.onMessage.listen((message) {
       logRemoteMessage(message);
       _showForeground(message);
     });
-    FirebaseMessaging.instance.getInitialMessage().then((message) {
-      if (message != null) open(message);
-    });
-    FirebaseMessaging.onMessageOpenedApp.listen(open);
+    await _prepareForegroundDisplay(open);
+    final initial = await _messaging.getInitialMessage();
+    if (initial != null) open(initial);
   }
+
   Future<void> _prepareForegroundDisplay(
     void Function(RemoteMessage) open,
   ) async {
@@ -112,9 +107,8 @@ class NotificationService {
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
       ),
       onDidReceiveNotificationResponse: (response) {
-        final payload = response.payload;
-        if (payload == null) return;
-        open(RemoteMessage(data: Map<String, dynamic>.from(jsonDecode(payload))));
+        final message = _messageOf(response.payload);
+        if (message != null) open(message);
       },
     );
     await _localNotifications
@@ -122,6 +116,19 @@ class NotificationService {
           AndroidFlutterLocalNotificationsPlugin
         >()
         ?.createNotificationChannel(_androidChannel);
+
+    final launch = await _localNotifications.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp ?? false) {
+      final message = _messageOf(launch?.notificationResponse?.payload);
+      if (message != null) open(message);
+    }
+  }
+
+  RemoteMessage? _messageOf(String? payload) {
+    if (payload == null || payload.isEmpty) return null;
+    final decoded = jsonDecode(payload);
+    if (decoded is! Map) return null;
+    return RemoteMessage(data: Map<String, dynamic>.from(decoded));
   }
 
   void _showForeground(RemoteMessage message) {
@@ -144,8 +151,14 @@ class NotificationService {
   }
 
   Future<void> init() async {
-    requestPermission();
-
+    final settings = await requestPermission();
+    if (!kDebugMode) return;
+    debugPrint("Notification permission: ${settings.authorizationStatus.name}");
+    try {
+      debugPrint("FCM token: ${await _messaging.getToken()}");
+    } catch (e) {
+      debugPrint("FCM token unavailable: $e");
+    }
   }
 
   Future<void> subscribeToTopic() async {

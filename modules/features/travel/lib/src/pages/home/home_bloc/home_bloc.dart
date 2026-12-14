@@ -21,6 +21,7 @@ class HomeBloc extends Bloc<HomeBlocEvent, HomeBlocState> {
   StreamSubscription? _streamSubscription;
   StreamSubscription? _prayersSubscription;
   StreamSubscription? _iqAirSubscription;
+  int? _requestedRegionId;
 
   HomeBloc(Repository rp, AppStatusChangeListeners chl,this._securityStorage)
       : _repository = rp,
@@ -298,9 +299,13 @@ class HomeBloc extends Bloc<HomeBlocEvent, HomeBlocState> {
   }
 
   void _changeRegion(_ChangeRegion event, Emitter<HomeBlocState> emit) {
-    selectedRegion= dataState.regions.firstWhere(
-          (e) => e.id == event.regionId,
+    _requestedRegionId = event.regionId;
+    final region = dataState.regions.firstOrNullWhere(
+      (e) => e.id == event.regionId,
     );
+    if (region == null) return;
+    _requestedRegionId = null;
+    selectedRegion = region;
     dataState = dataState.copyWith(
       selectedRegion:selectedRegion,
       loadingContents: true,
@@ -323,10 +328,13 @@ class HomeBloc extends Bloc<HomeBlocEvent, HomeBlocState> {
       final categories = result[1] as List<Categories>;
       final services = result[2] as List<ServiceAction>;
       globalRegions=regions;
-      selectedRegion= regions.firstOrNull;
+      selectedRegion =
+          regions.firstOrNullWhere((e) => e.id == _requestedRegionId) ??
+          regions.firstOrNull;
+      _requestedRegionId = null;
       dataState = dataState.copyWith(
         regions: regions,
-        selectedRegion: regions.firstOrNull,
+        selectedRegion: selectedRegion,
         categories: categories,
         services: services,
       );

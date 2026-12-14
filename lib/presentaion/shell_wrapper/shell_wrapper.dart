@@ -1,14 +1,11 @@
 import 'package:component_res/component_res.dart';
 import 'package:flutter/material.dart';
 import 'package:more/more.dart';
-import 'package:navigation/navigation.dart';
 import 'package:shared/shared.dart';
 import 'package:travel/travel.dart';
 import 'package:uzbekistan_travel/presentaion/shell_wrapper/widgets/app_bottom_nav_bar.dart';
 import 'package:uzbekistan_travel/presentaion/shell_wrapper/widgets/nav_tab_data.dart';
 import 'package:uzbekistan_travel/upgrader/upgrader_global.dart';
-
-bool _listeningNotifications = false;
 
 class ShellPageWrapper extends HookWidget {
   const ShellPageWrapper({
@@ -53,17 +50,6 @@ class ShellPageWrapper extends HookWidget {
     }, [Localizations.localeOf(context)]);
 
     useEffect(() {
-      if (_listeningNotifications) return null;
-      _listeningNotifications = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        NotificationService().listenNotification(
-          onOpened: _openNotificationDeeplink,
-        );
-      });
-      return null;
-    }, const []);
-
-    useEffect(() {
       askNearbyPlacesOnLaunch(context);
       return null;
     }, const []);
@@ -90,10 +76,4 @@ class ShellPageWrapper extends HookWidget {
       ),
     );
   }
-}
-
-void _openNotificationDeeplink(RemoteMessage message) {
-  final deeplink = message.data["deeplink"];
-  if (deeplink is! String) return;
-  AppLinkRouter.openPlatformLink(deeplink);
 }
