@@ -71,21 +71,33 @@ class _FeatureMoreNavPath {
   AppNavPath get checkPin =>
       _NavPathImpl(name: "feature_more_check_pin", path: "/checkPin");
 
-  AppNavPath get coinMarket =>
-      _NavPathImpl(name: "feature_more_coin_market", path: "/coinMarket");
-
-  AppNavPath get coinProduct =>
-      _NavPathImpl(name: "feature_more_coin_product", path: "/coinProduct");
-
-  AppNavPath get coinCoupons => _NavPathImpl(
-    name: "feature_more_coin_coupons",
-    path: "/coinCoupons",
+  AppNavPath get coinMarket => _NavPathImpl(
+    name: "feature_more_coin_market",
+    path: "/coinMarket",
     authRequired: true,
   );
 
-  AppNavPath get coinCouponDetail => _NavPathImpl(
-    name: "feature_more_coin_coupon_detail",
-    path: "/coinCouponDetail",
+  AppNavPath get coinProduct => _NavPathImpl(
+    name: "feature_more_coin_product",
+    path: "/coinProduct",
+    authRequired: true,
+  );
+
+  AppNavPath get coinOrders => _NavPathImpl(
+    name: "feature_more_coin_orders",
+    path: "/coinOrders",
+    authRequired: true,
+  );
+
+  AppNavPath get coinOrderDetail => _NavPathImpl(
+    name: "feature_more_coin_order_detail",
+    path: "/coinOrderDetail",
+    authRequired: true,
+  );
+
+  AppNavPath get coinHistory => _NavPathImpl(
+    name: "feature_more_coin_history",
+    path: "/coinHistory",
     authRequired: true,
   );
 
@@ -113,7 +125,8 @@ class _FeatureMoreNavPath {
     forceUpdate,
     coinMarket,
     coinProduct,
-    coinCoupons,
-    coinCouponDetail,
+    coinOrders,
+    coinOrderDetail,
+    coinHistory,
   ];
 }

@@ -491,64 +491,95 @@ class FeatureMoreLocalizationsUz extends FeatureMoreLocalizations {
 
   @override
   String get coinMarketCardSubtitle =>
-      'Coinlarni obuna va kuponlarga almashtiring';
-
-  @override
-  String get coinMarketCardAction => 'Do\'konga o\'tish';
-
-  @override
-  String get coinMyCoupons => 'Kuponlarim';
-
-  @override
-  String get coinHowToEarn =>
-      'Coinlar sayohat, xaridlar va ilovadagi faollik uchun beriladi';
+      'Coinlarni sovg\'a, promokod va Premium\'ga almashtiring';
 
   @override
   String get coinYourBalance => 'Sizning balansingiz';
 
   @override
-  String get coinCategoryAll => 'Barchasi';
+  String get coinHowToEarn =>
+      'Hamkorlarga to\'lov qiling — coin avtomatik yoziladi';
 
   @override
-  String coinCategory(String category) {
-    String _temp0 = intl.Intl.selectLogic(category, {
-      'subscription': 'Obunalar',
-      'food': 'Ovqat',
-      'travel': 'Sayohat',
-      'shopping': 'Xaridlar',
-      'entertainment': 'Ko\'ngilochar',
-      'other': '',
-    });
-    return '$_temp0';
+  String get coinTotalEarned => 'Yig\'ilgan';
+
+  @override
+  String get coinTotalSpent => 'Sarflangan';
+
+  @override
+  String get coinMyGifts => 'Mening sovg\'alarim';
+
+  @override
+  String get coinHistory => 'Tarix';
+
+  @override
+  String get coinHistoryTitle => 'Coin tarixi';
+
+  @override
+  String get coinHistoryEmptyTitle => 'Hozircha harakatlar yo\'q';
+
+  @override
+  String get coinHistoryEmptyMessage =>
+      'Hamkorlarga to\'lov qilganingizda coinlar shu yerda ko\'rinadi';
+
+  @override
+  String get coinToday => 'Bugun';
+
+  @override
+  String get coinYesterday => 'Kecha';
+
+  @override
+  String get coinPartnersTitle => 'Qayerda yig\'ish mumkin';
+
+  @override
+  String get coinPartnersAll => 'Barchasi';
+
+  @override
+  String coinPartnerMinAmount(Object amount) {
+    return '$amount so\'mdan boshlab';
   }
 
   @override
-  String get coinProductsEmpty => 'Bu bo\'limda hozircha mahsulot yo\'q';
+  String get coinGiftsTitle => 'Sovg\'alar';
+
+  @override
+  String get coinProductsEmpty => 'Hozircha sovg\'alar yo\'q';
 
   @override
   String get coinOutOfStock => 'Tugagan';
 
   @override
-  String coinLeftCount(Object count) {
-    return '$count ta qoldi';
+  String get coinLimitReached => 'Limit tugagan';
+
+  @override
+  String get coinAboutProduct => 'Sovg\'a haqida';
+
+  @override
+  String coinProductType(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'coupon': 'Kupon',
+      'code': 'Promokod',
+      'premium': 'Premium',
+      'other': 'Sovg\'a',
+    });
+    return '$_temp0';
   }
 
   @override
-  String get coinAboutProduct => 'Kupon haqida';
-
-  @override
-  String get coinTerms => 'Foydalanish shartlari';
-
-  @override
-  String coinValidity(Object days) {
+  String coinCouponValidity(Object days) {
     return 'Xariddan keyin $days kun amal qiladi';
   }
 
   @override
-  String get coinBuy => 'Sotib olish';
+  String get coinCouponNoExpiry => 'Muddatsiz';
 
   @override
-  String get coinTotal => 'Jami';
+  String coinPremiumDays(Object days) {
+    return '$days kunlik Premium';
+  }
+
+  @override
+  String get coinGet => 'Olish';
 
   @override
   String coinNotEnough(Object amount) {
@@ -556,61 +587,56 @@ class FeatureMoreLocalizationsUz extends FeatureMoreLocalizations {
   }
 
   @override
-  String get coinPurchaseConfirmTitle => 'Xaridni tasdiqlang';
+  String get coinPurchaseConfirmTitle => 'Tasdiqlang';
 
   @override
-  String coinPurchaseConfirmMessage(String title, int quantity, String total) {
-    return '«$title» × $quantity uchun balansdan $total coin yechiladi';
+  String coinPurchaseConfirmMessage(Object price, Object title) {
+    return '«$title» uchun balansdan $price coin yechiladi';
   }
 
   @override
   String get coinConfirm => 'Tasdiqlash';
 
   @override
-  String get coinPurchaseSuccessTitle => 'Kupon sizniki!';
+  String get coinPurchaseSuccessTitle => 'Sovg\'a sizniki!';
 
   @override
-  String get coinPurchaseSuccessMessage =>
-      'Promokod «Kuponlarim» bo\'limida saqlandi';
+  String get coinPurchaseSuccessCode =>
+      'Kod «Mening sovg\'alarim» bo\'limida ham saqlandi';
 
   @override
-  String get coinShowCoupon => 'Kuponni ko\'rish';
+  String coinPurchaseSuccessPremium(Object date) {
+    return 'Premium $date gacha faollashtirildi';
+  }
 
   @override
-  String get coinContinueShopping => 'Xaridni davom ettirish';
+  String get coinDone => 'Tayyor';
 
   @override
-  String get coinErrorInsufficient => 'Coin yetarli emas';
+  String get coinGiftsEmptyTitle => 'Sovg\'alar yo\'q';
 
   @override
-  String get coinErrorOutOfStock => 'Mahsulot tugagan';
-
-  @override
-  String get coinCouponsActive => 'Faol';
-
-  @override
-  String get coinCouponsArchive => 'Arxiv';
-
-  @override
-  String get coinCouponsEmptyTitle => 'Kuponlar yo\'q';
-
-  @override
-  String get coinCouponsEmptyMessage =>
-      'Coin Market\'dan birinchi kuponingizni oling';
+  String get coinGiftsEmptyMessage =>
+      'Coinlarni Coin Market\'da sovg\'alarga almashtiring';
 
   @override
   String get coinGoToMarket => 'Coin Market\'ga o\'tish';
 
   @override
-  String coinCouponStatus(String status) {
+  String coinOrderStatus(String status) {
     String _temp0 = intl.Intl.selectLogic(status, {
       'active': 'Faol',
       'used': 'Ishlatilgan',
       'expired': 'Muddati o\'tgan',
+      'cancelled': 'Bekor qilingan',
       'other': '',
     });
     return '$_temp0';
   }
+
+  @override
+  String get coinOrderCancelledNote =>
+      'Sovg\'a bekor qilindi, coinlar balansga qaytarildi';
 
   @override
   String coinValidUntil(Object date) {
@@ -618,19 +644,31 @@ class FeatureMoreLocalizationsUz extends FeatureMoreLocalizations {
   }
 
   @override
-  String get coinPromoCode => 'Promokod';
+  String coinPremiumUntil(Object date) {
+    return 'Premium $date gacha';
+  }
+
+  @override
+  String get coinPromoCode => 'Kod';
 
   @override
   String get coinCopy => 'Nusxalash';
 
   @override
-  String get coinCopied => 'Promokod nusxalandi';
+  String get coinCopied => 'Kod nusxalandi';
 
   @override
-  String coinPurchasedAt(Object date) {
-    return 'Xarid qilingan sana: $date';
-  }
+  String get coinPurchasedAt => 'Olingan sana';
 
   @override
   String get coinPrice => 'Narxi';
+
+  @override
+  String get coinNotFound => 'Sovg\'a topilmadi';
+
+  @override
+  String get coinGenericError => 'Xatolik yuz berdi. Qayta urinib ko\'ring';
+
+  @override
+  String get coinRetry => 'Qayta urinish';
 }

@@ -75,21 +75,30 @@ class _InfoRow extends StatelessWidget {
         ),
 
         if (onCoinTap != null)
-          Padding(
-            padding: const EdgeInsets.only(left: 8),
-            child: GlassFade(
-              child: BlocBuilder<CoinBalanceCubit, int>(
-                builder:
-                    (context, balance) => CoinBalanceChip(
-                      balance: balance,
-                      height: 44,
-                      style: CoinBalanceChipStyle.media,
-                      animated: true,
-                      semanticsLabel: context.localization.coinBalance,
-                      onTap: onCoinTap,
-                    ),
-              ),
-            ),
+          BlocBuilder<CoinCubit, CoinState>(
+            buildWhen:
+                (previous, current) =>
+                    previous.enabled != current.enabled ||
+                    previous.points != current.points,
+            builder: (context, coin) {
+              final points = coin.points;
+              if (!coin.enabled || points == null) {
+                return const SizedBox.shrink();
+              }
+              return Padding(
+                padding: const EdgeInsets.only(left: 8),
+                child: GlassFade(
+                  child: CoinBalanceChip(
+                    balance: points,
+                    height: 44,
+                    style: CoinBalanceChipStyle.media,
+                    animated: true,
+                    semanticsLabel: context.localization.coinBalance,
+                    onTap: onCoinTap,
+                  ),
+                ),
+              );
+            },
           ),
 
         if (onGiftTap != null)

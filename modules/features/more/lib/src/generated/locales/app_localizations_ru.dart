@@ -487,64 +487,96 @@ class FeatureMoreLocalizationsRu extends FeatureMoreLocalizations {
   String get coinMarketTitle => 'Coin Market';
 
   @override
-  String get coinMarketCardSubtitle => 'Обменивайте коины на подписки и купоны';
-
-  @override
-  String get coinMarketCardAction => 'В магазин';
-
-  @override
-  String get coinMyCoupons => 'Мои купоны';
-
-  @override
-  String get coinHowToEarn =>
-      'Коины начисляются за поездки, покупки и активность в приложении';
+  String get coinMarketCardSubtitle =>
+      'Обменивайте коины на подарки, промокоды и Premium';
 
   @override
   String get coinYourBalance => 'Ваш баланс';
 
   @override
-  String get coinCategoryAll => 'Все';
+  String get coinHowToEarn =>
+      'Оплачивайте у партнёров — коины начислятся автоматически';
 
   @override
-  String coinCategory(String category) {
-    String _temp0 = intl.Intl.selectLogic(category, {
-      'subscription': 'Подписки',
-      'food': 'Еда',
-      'travel': 'Путешествия',
-      'shopping': 'Покупки',
-      'entertainment': 'Развлечения',
-      'other': '',
+  String get coinTotalEarned => 'Начислено';
+
+  @override
+  String get coinTotalSpent => 'Потрачено';
+
+  @override
+  String get coinMyGifts => 'Мои подарки';
+
+  @override
+  String get coinHistory => 'История';
+
+  @override
+  String get coinHistoryTitle => 'История коинов';
+
+  @override
+  String get coinHistoryEmptyTitle => 'Пока нет операций';
+
+  @override
+  String get coinHistoryEmptyMessage =>
+      'Здесь появятся коины за оплату у партнёров';
+
+  @override
+  String get coinToday => 'Сегодня';
+
+  @override
+  String get coinYesterday => 'Вчера';
+
+  @override
+  String get coinPartnersTitle => 'Где копить';
+
+  @override
+  String get coinPartnersAll => 'Все';
+
+  @override
+  String coinPartnerMinAmount(Object amount) {
+    return 'от $amount сум';
+  }
+
+  @override
+  String get coinGiftsTitle => 'Подарки';
+
+  @override
+  String get coinProductsEmpty => 'Подарков пока нет';
+
+  @override
+  String get coinOutOfStock => 'Закончился';
+
+  @override
+  String get coinLimitReached => 'Лимит исчерпан';
+
+  @override
+  String get coinAboutProduct => 'О подарке';
+
+  @override
+  String coinProductType(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'coupon': 'Купон',
+      'code': 'Промокод',
+      'premium': 'Premium',
+      'other': 'Подарок',
     });
     return '$_temp0';
   }
 
   @override
-  String get coinProductsEmpty => 'В этом разделе пока нет товаров';
-
-  @override
-  String get coinOutOfStock => 'Нет в наличии';
-
-  @override
-  String coinLeftCount(Object count) {
-    return 'Осталось $count';
+  String coinCouponValidity(Object days) {
+    return 'Действует $days дн. после получения';
   }
 
   @override
-  String get coinAboutProduct => 'О купоне';
+  String get coinCouponNoExpiry => 'Бессрочно';
 
   @override
-  String get coinTerms => 'Условия использования';
-
-  @override
-  String coinValidity(Object days) {
-    return 'Действует $days дн. после покупки';
+  String coinPremiumDays(Object days) {
+    return 'Premium на $days дн.';
   }
 
   @override
-  String get coinBuy => 'Купить';
-
-  @override
-  String get coinTotal => 'Итого';
+  String get coinGet => 'Получить';
 
   @override
   String coinNotEnough(Object amount) {
@@ -552,60 +584,56 @@ class FeatureMoreLocalizationsRu extends FeatureMoreLocalizations {
   }
 
   @override
-  String get coinPurchaseConfirmTitle => 'Подтвердите покупку';
+  String get coinPurchaseConfirmTitle => 'Подтвердите';
 
   @override
-  String coinPurchaseConfirmMessage(String title, int quantity, String total) {
-    return 'За «$title» × $quantity с баланса спишется $total коинов';
+  String coinPurchaseConfirmMessage(Object price, Object title) {
+    return 'За «$title» с баланса спишется $price коинов';
   }
 
   @override
   String get coinConfirm => 'Подтвердить';
 
   @override
-  String get coinPurchaseSuccessTitle => 'Купон ваш!';
+  String get coinPurchaseSuccessTitle => 'Подарок ваш!';
 
   @override
-  String get coinPurchaseSuccessMessage =>
-      'Промокод сохранён в разделе «Мои купоны»';
+  String get coinPurchaseSuccessCode =>
+      'Код также сохранён в разделе «Мои подарки»';
 
   @override
-  String get coinShowCoupon => 'Посмотреть купон';
+  String coinPurchaseSuccessPremium(Object date) {
+    return 'Premium активирован до $date';
+  }
 
   @override
-  String get coinContinueShopping => 'Продолжить покупки';
+  String get coinDone => 'Готово';
 
   @override
-  String get coinErrorInsufficient => 'Недостаточно коинов';
+  String get coinGiftsEmptyTitle => 'Подарков нет';
 
   @override
-  String get coinErrorOutOfStock => 'Товар закончился';
-
-  @override
-  String get coinCouponsActive => 'Активные';
-
-  @override
-  String get coinCouponsArchive => 'Архив';
-
-  @override
-  String get coinCouponsEmptyTitle => 'Купонов нет';
-
-  @override
-  String get coinCouponsEmptyMessage => 'Получите первый купон в Coin Market';
+  String get coinGiftsEmptyMessage =>
+      'Обменяйте коины на подарки в Coin Market';
 
   @override
   String get coinGoToMarket => 'Перейти в Coin Market';
 
   @override
-  String coinCouponStatus(String status) {
+  String coinOrderStatus(String status) {
     String _temp0 = intl.Intl.selectLogic(status, {
       'active': 'Активен',
       'used': 'Использован',
       'expired': 'Истёк',
+      'cancelled': 'Отменён',
       'other': '',
     });
     return '$_temp0';
   }
+
+  @override
+  String get coinOrderCancelledNote =>
+      'Подарок отменён, коины возвращены на баланс';
 
   @override
   String coinValidUntil(Object date) {
@@ -613,19 +641,31 @@ class FeatureMoreLocalizationsRu extends FeatureMoreLocalizations {
   }
 
   @override
-  String get coinPromoCode => 'Промокод';
+  String coinPremiumUntil(Object date) {
+    return 'Premium до $date';
+  }
+
+  @override
+  String get coinPromoCode => 'Код';
 
   @override
   String get coinCopy => 'Копировать';
 
   @override
-  String get coinCopied => 'Промокод скопирован';
+  String get coinCopied => 'Код скопирован';
 
   @override
-  String coinPurchasedAt(Object date) {
-    return 'Дата покупки: $date';
-  }
+  String get coinPurchasedAt => 'Дата получения';
 
   @override
   String get coinPrice => 'Цена';
+
+  @override
+  String get coinNotFound => 'Подарок не найден';
+
+  @override
+  String get coinGenericError => 'Произошла ошибка. Попробуйте ещё раз';
+
+  @override
+  String get coinRetry => 'Повторить';
 }

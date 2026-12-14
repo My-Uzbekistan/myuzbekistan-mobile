@@ -91,6 +91,7 @@ class _MyAppState extends State<MyApp> {
     });
     init();
     global.globalInit();
+    getIt<CoinCubit>().refresh();
   }
 
   Future<void> init() async {
@@ -131,7 +132,7 @@ class _MyAppState extends State<MyApp> {
           BlocProvider(
             create: (context) => getIt<AiGuideCubit>(),
           ),
-          BlocProvider.value(value: getIt<CoinBalanceCubit>()),
+          BlocProvider.value(value: getIt<CoinCubit>()),
         ],
         child: BlocBuilder<AppSettingsBloc, AppSettingsBlocState>(
           builder: (context, state) {

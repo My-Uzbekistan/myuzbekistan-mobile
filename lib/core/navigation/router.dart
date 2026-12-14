@@ -59,6 +59,7 @@ class InvisiblePage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     useEffect(() {
+      getIt<CoinCubit>().refresh();
       WidgetsBinding.instance.addPostFrameCallback((_) {
         appRootNavigatorKey.currentContext?.travel.goMain();
       });

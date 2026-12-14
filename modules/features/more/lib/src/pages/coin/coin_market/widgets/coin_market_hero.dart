@@ -1,20 +1,24 @@
 import 'package:component_res/component_res.dart';
+import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:more/src/core/extension.dart';
 
 class CoinMarketHero extends StatelessWidget {
-  final int balance;
-  final VoidCallback onCouponsTap;
+  final CoinBalance? balance;
+  final VoidCallback onGiftsTap;
+  final VoidCallback onHistoryTap;
 
   const CoinMarketHero({
     super.key,
     required this.balance,
-    required this.onCouponsTap,
+    required this.onGiftsTap,
+    required this.onHistoryTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final white = context.appColors.static.white;
+    final balance = this.balance;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -42,10 +46,20 @@ class CoinMarketHero extends StatelessWidget {
                   children: [
                     const CoinIcon(size: 32, animated: true),
                     Flexible(
-                      child: CoinAmountText(
-                        amount: balance,
-                        style: CustomTypography.H1.copyWith(color: white),
-                      ),
+                      child:
+                          balance == null
+                              ? Text(
+                                "—",
+                                style: CustomTypography.H1.copyWith(
+                                  color: white,
+                                ),
+                              )
+                              : CoinAmountText(
+                                amount: balance.balance,
+                                style: CustomTypography.H1.copyWith(
+                                  color: white,
+                                ),
+                              ),
                     ),
                   ],
                 ),
@@ -56,8 +70,46 @@ class CoinMarketHero extends StatelessWidget {
                     context.localization.coinHowToEarn,
                   ).bodySm(color: white.withValues(alpha: 0.7)),
                 ),
+                if (balance != null) ...[
+                  const SizedBox(height: 14),
+                  Row(
+                    spacing: 8,
+                    children: [
+                      _stat(
+                        context,
+                        label: context.localization.coinTotalEarned,
+                        amount: balance.totalEarned,
+                      ),
+                      _stat(
+                        context,
+                        label: context.localization.coinTotalSpent,
+                        amount: balance.totalSpent,
+                      ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 16),
-                _couponsButton(context),
+                Row(
+                  spacing: 8,
+                  children: [
+                    Expanded(
+                      child: _button(
+                        context,
+                        iconPath: Assets.svg.iconTicket.path,
+                        label: context.localization.coinMyGifts,
+                        onTap: onGiftsTap,
+                      ),
+                    ),
+                    Expanded(
+                      child: _button(
+                        context,
+                        iconPath: Assets.svg.iconClock.path,
+                        label: context.localization.coinHistory,
+                        onTap: onHistoryTap,
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -66,33 +118,73 @@ class CoinMarketHero extends StatelessWidget {
     );
   }
 
-  Widget _couponsButton(BuildContext context) {
+  Widget _stat(
+    BuildContext context, {
+    required String label,
+    required int amount,
+  }) {
     final white = context.appColors.static.white;
-    return BounceTap(
-      onTap: onCouponsTap,
+    return Expanded(
       child: Container(
-        height: 44,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: white.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(22),
+          color: white.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(14),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 8,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 2,
           children: [
-            Assets.svg.iconTicket.path.toSvgImage(
-              width: 20,
-              height: 20,
-              tintColor: white,
-            ),
-            Text(context.localization.coinMyCoupons).labelMd(color: white),
-            Assets.svg.iconArrowRight.path.toSvgImage(
-              width: 16,
-              height: 16,
-              tintColor: white.withValues(alpha: 0.6),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ).bodyXsm(color: white.withValues(alpha: 0.6)),
+            CoinAmountText(
+              amount: amount,
+              animate: false,
+              style: CustomTypography.labelMd.copyWith(color: white),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _button(
+    BuildContext context, {
+    required String iconPath,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    final white = context.appColors.static.white;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: BounceTap(
+        onTap: onTap,
+        child: Container(
+          height: 44,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            color: white.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 8,
+            children: [
+              iconPath.toSvgImage(width: 18, height: 18, tintColor: white),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ).labelMd(color: white),
+              ),
+            ],
+          ),
         ),
       ),
     );

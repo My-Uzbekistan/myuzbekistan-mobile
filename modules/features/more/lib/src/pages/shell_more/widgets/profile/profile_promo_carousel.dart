@@ -12,6 +12,8 @@ class ProfilePromoCarousel extends HookWidget {
     final controller = usePageController();
     final height = 72 + MediaQuery.textScalerOf(context).scale(40);
 
+    if (pages.isEmpty) return const SizedBox.shrink();
+
     if (pages.length == 1) {
       return SizedBox(height: height, child: pages.first);
     }

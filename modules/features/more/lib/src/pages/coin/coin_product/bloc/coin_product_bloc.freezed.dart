@@ -55,12 +55,12 @@ extension CoinProductEventPatterns on CoinProductEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _CoinProductLoad value)?  load,TResult Function( _CoinProductChangeQuantity value)?  changeQuantity,TResult Function( _CoinProductPurchase value)?  purchase,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _CoinProductLoad value)?  load,TResult Function( _CoinProductSyncBalance value)?  syncBalance,TResult Function( _CoinProductPurchase value)?  purchase,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _CoinProductLoad() when load != null:
-return load(_that);case _CoinProductChangeQuantity() when changeQuantity != null:
-return changeQuantity(_that);case _CoinProductPurchase() when purchase != null:
+return load(_that);case _CoinProductSyncBalance() when syncBalance != null:
+return syncBalance(_that);case _CoinProductPurchase() when purchase != null:
 return purchase(_that);case _:
   return orElse();
 
@@ -79,12 +79,12 @@ return purchase(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _CoinProductLoad value)  load,required TResult Function( _CoinProductChangeQuantity value)  changeQuantity,required TResult Function( _CoinProductPurchase value)  purchase,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _CoinProductLoad value)  load,required TResult Function( _CoinProductSyncBalance value)  syncBalance,required TResult Function( _CoinProductPurchase value)  purchase,}){
 final _that = this;
 switch (_that) {
 case _CoinProductLoad():
-return load(_that);case _CoinProductChangeQuantity():
-return changeQuantity(_that);case _CoinProductPurchase():
+return load(_that);case _CoinProductSyncBalance():
+return syncBalance(_that);case _CoinProductPurchase():
 return purchase(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -102,12 +102,12 @@ return purchase(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _CoinProductLoad value)?  load,TResult? Function( _CoinProductChangeQuantity value)?  changeQuantity,TResult? Function( _CoinProductPurchase value)?  purchase,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _CoinProductLoad value)?  load,TResult? Function( _CoinProductSyncBalance value)?  syncBalance,TResult? Function( _CoinProductPurchase value)?  purchase,}){
 final _that = this;
 switch (_that) {
 case _CoinProductLoad() when load != null:
-return load(_that);case _CoinProductChangeQuantity() when changeQuantity != null:
-return changeQuantity(_that);case _CoinProductPurchase() when purchase != null:
+return load(_that);case _CoinProductSyncBalance() when syncBalance != null:
+return syncBalance(_that);case _CoinProductPurchase() when purchase != null:
 return purchase(_that);case _:
   return null;
 
@@ -125,11 +125,11 @@ return purchase(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int productId)?  load,TResult Function( int quantity)?  changeQuantity,TResult Function()?  purchase,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int productId,  bool silent)?  load,TResult Function( int balance)?  syncBalance,TResult Function()?  purchase,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CoinProductLoad() when load != null:
-return load(_that.productId);case _CoinProductChangeQuantity() when changeQuantity != null:
-return changeQuantity(_that.quantity);case _CoinProductPurchase() when purchase != null:
+return load(_that.productId,_that.silent);case _CoinProductSyncBalance() when syncBalance != null:
+return syncBalance(_that.balance);case _CoinProductPurchase() when purchase != null:
 return purchase();case _:
   return orElse();
 
@@ -148,11 +148,11 @@ return purchase();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int productId)  load,required TResult Function( int quantity)  changeQuantity,required TResult Function()  purchase,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int productId,  bool silent)  load,required TResult Function( int balance)  syncBalance,required TResult Function()  purchase,}) {final _that = this;
 switch (_that) {
 case _CoinProductLoad():
-return load(_that.productId);case _CoinProductChangeQuantity():
-return changeQuantity(_that.quantity);case _CoinProductPurchase():
+return load(_that.productId,_that.silent);case _CoinProductSyncBalance():
+return syncBalance(_that.balance);case _CoinProductPurchase():
 return purchase();case _:
   throw StateError('Unexpected subclass');
 
@@ -170,11 +170,11 @@ return purchase();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int productId)?  load,TResult? Function( int quantity)?  changeQuantity,TResult? Function()?  purchase,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int productId,  bool silent)?  load,TResult? Function( int balance)?  syncBalance,TResult? Function()?  purchase,}) {final _that = this;
 switch (_that) {
 case _CoinProductLoad() when load != null:
-return load(_that.productId);case _CoinProductChangeQuantity() when changeQuantity != null:
-return changeQuantity(_that.quantity);case _CoinProductPurchase() when purchase != null:
+return load(_that.productId,_that.silent);case _CoinProductSyncBalance() when syncBalance != null:
+return syncBalance(_that.balance);case _CoinProductPurchase() when purchase != null:
 return purchase();case _:
   return null;
 
@@ -187,10 +187,11 @@ return purchase();case _:
 
 
 class _CoinProductLoad implements CoinProductEvent {
-   _CoinProductLoad({required this.productId});
+   _CoinProductLoad({required this.productId, this.silent = false});
   
 
  final  int productId;
+@JsonKey() final  bool silent;
 
 /// Create a copy of CoinProductEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -202,16 +203,16 @@ _$CoinProductLoadCopyWith<_CoinProductLoad> get copyWith => __$CoinProductLoadCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoinProductLoad&&(identical(other.productId, productId) || other.productId == productId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoinProductLoad&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.silent, silent) || other.silent == silent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,productId);
+int get hashCode => Object.hash(runtimeType,productId,silent);
 
 @override
 String toString() {
-  return 'CoinProductEvent.load(productId: $productId)';
+  return 'CoinProductEvent.load(productId: $productId, silent: $silent)';
 }
 
 
@@ -222,7 +223,7 @@ abstract mixin class _$CoinProductLoadCopyWith<$Res> implements $CoinProductEven
   factory _$CoinProductLoadCopyWith(_CoinProductLoad value, $Res Function(_CoinProductLoad) _then) = __$CoinProductLoadCopyWithImpl;
 @useResult
 $Res call({
- int productId
+ int productId, bool silent
 });
 
 
@@ -239,10 +240,11 @@ class __$CoinProductLoadCopyWithImpl<$Res>
 
 /// Create a copy of CoinProductEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? productId = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? productId = null,Object? silent = null,}) {
   return _then(_CoinProductLoad(
 productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
-as int,
+as int,silent: null == silent ? _self.silent : silent // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -252,43 +254,43 @@ as int,
 /// @nodoc
 
 
-class _CoinProductChangeQuantity implements CoinProductEvent {
-   _CoinProductChangeQuantity({required this.quantity});
+class _CoinProductSyncBalance implements CoinProductEvent {
+   _CoinProductSyncBalance({required this.balance});
   
 
- final  int quantity;
+ final  int balance;
 
 /// Create a copy of CoinProductEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$CoinProductChangeQuantityCopyWith<_CoinProductChangeQuantity> get copyWith => __$CoinProductChangeQuantityCopyWithImpl<_CoinProductChangeQuantity>(this, _$identity);
+_$CoinProductSyncBalanceCopyWith<_CoinProductSyncBalance> get copyWith => __$CoinProductSyncBalanceCopyWithImpl<_CoinProductSyncBalance>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoinProductChangeQuantity&&(identical(other.quantity, quantity) || other.quantity == quantity));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoinProductSyncBalance&&(identical(other.balance, balance) || other.balance == balance));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,quantity);
+int get hashCode => Object.hash(runtimeType,balance);
 
 @override
 String toString() {
-  return 'CoinProductEvent.changeQuantity(quantity: $quantity)';
+  return 'CoinProductEvent.syncBalance(balance: $balance)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$CoinProductChangeQuantityCopyWith<$Res> implements $CoinProductEventCopyWith<$Res> {
-  factory _$CoinProductChangeQuantityCopyWith(_CoinProductChangeQuantity value, $Res Function(_CoinProductChangeQuantity) _then) = __$CoinProductChangeQuantityCopyWithImpl;
+abstract mixin class _$CoinProductSyncBalanceCopyWith<$Res> implements $CoinProductEventCopyWith<$Res> {
+  factory _$CoinProductSyncBalanceCopyWith(_CoinProductSyncBalance value, $Res Function(_CoinProductSyncBalance) _then) = __$CoinProductSyncBalanceCopyWithImpl;
 @useResult
 $Res call({
- int quantity
+ int balance
 });
 
 
@@ -296,18 +298,18 @@ $Res call({
 
 }
 /// @nodoc
-class __$CoinProductChangeQuantityCopyWithImpl<$Res>
-    implements _$CoinProductChangeQuantityCopyWith<$Res> {
-  __$CoinProductChangeQuantityCopyWithImpl(this._self, this._then);
+class __$CoinProductSyncBalanceCopyWithImpl<$Res>
+    implements _$CoinProductSyncBalanceCopyWith<$Res> {
+  __$CoinProductSyncBalanceCopyWithImpl(this._self, this._then);
 
-  final _CoinProductChangeQuantity _self;
-  final $Res Function(_CoinProductChangeQuantity) _then;
+  final _CoinProductSyncBalance _self;
+  final $Res Function(_CoinProductSyncBalance) _then;
 
 /// Create a copy of CoinProductEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? quantity = null,}) {
-  return _then(_CoinProductChangeQuantity(
-quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+@pragma('vm:prefer-inline') $Res call({Object? balance = null,}) {
+  return _then(_CoinProductSyncBalance(
+balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -350,7 +352,7 @@ String toString() {
 /// @nodoc
 mixin _$CoinProductState {
 
- CoinProduct? get product; int get quantity; bool get isLoading; bool get loadFailed; bool get isPurchasing; List<CoinCoupon>? get purchased; CoinPurchaseFailure? get failure; String? get errorMessage;
+ CoinProductDetail? get product; bool get isLoading; bool get loadFailed; bool get notFound; bool get isPurchasing; String? get idempotencyKey; CoinPurchase? get purchase; String? get errorMessage;
 /// Create a copy of CoinProductState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -361,16 +363,16 @@ $CoinProductStateCopyWith<CoinProductState> get copyWith => _$CoinProductStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoinProductState&&(identical(other.product, product) || other.product == product)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.loadFailed, loadFailed) || other.loadFailed == loadFailed)&&(identical(other.isPurchasing, isPurchasing) || other.isPurchasing == isPurchasing)&&const DeepCollectionEquality().equals(other.purchased, purchased)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoinProductState&&(identical(other.product, product) || other.product == product)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.loadFailed, loadFailed) || other.loadFailed == loadFailed)&&(identical(other.notFound, notFound) || other.notFound == notFound)&&(identical(other.isPurchasing, isPurchasing) || other.isPurchasing == isPurchasing)&&(identical(other.idempotencyKey, idempotencyKey) || other.idempotencyKey == idempotencyKey)&&(identical(other.purchase, purchase) || other.purchase == purchase)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,product,quantity,isLoading,loadFailed,isPurchasing,const DeepCollectionEquality().hash(purchased),failure,errorMessage);
+int get hashCode => Object.hash(runtimeType,product,isLoading,loadFailed,notFound,isPurchasing,idempotencyKey,purchase,errorMessage);
 
 @override
 String toString() {
-  return 'CoinProductState(product: $product, quantity: $quantity, isLoading: $isLoading, loadFailed: $loadFailed, isPurchasing: $isPurchasing, purchased: $purchased, failure: $failure, errorMessage: $errorMessage)';
+  return 'CoinProductState(product: $product, isLoading: $isLoading, loadFailed: $loadFailed, notFound: $notFound, isPurchasing: $isPurchasing, idempotencyKey: $idempotencyKey, purchase: $purchase, errorMessage: $errorMessage)';
 }
 
 
@@ -381,7 +383,7 @@ abstract mixin class $CoinProductStateCopyWith<$Res>  {
   factory $CoinProductStateCopyWith(CoinProductState value, $Res Function(CoinProductState) _then) = _$CoinProductStateCopyWithImpl;
 @useResult
 $Res call({
- CoinProduct? product, int quantity, bool isLoading, bool loadFailed, bool isPurchasing, List<CoinCoupon>? purchased, CoinPurchaseFailure? failure, String? errorMessage
+ CoinProductDetail? product, bool isLoading, bool loadFailed, bool notFound, bool isPurchasing, String? idempotencyKey, CoinPurchase? purchase, String? errorMessage
 });
 
 
@@ -398,16 +400,16 @@ class _$CoinProductStateCopyWithImpl<$Res>
 
 /// Create a copy of CoinProductState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? product = freezed,Object? quantity = null,Object? isLoading = null,Object? loadFailed = null,Object? isPurchasing = null,Object? purchased = freezed,Object? failure = freezed,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? product = freezed,Object? isLoading = null,Object? loadFailed = null,Object? notFound = null,Object? isPurchasing = null,Object? idempotencyKey = freezed,Object? purchase = freezed,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 product: freezed == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
-as CoinProduct?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
-as int,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as CoinProductDetail?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,loadFailed: null == loadFailed ? _self.loadFailed : loadFailed // ignore: cast_nullable_to_non_nullable
+as bool,notFound: null == notFound ? _self.notFound : notFound // ignore: cast_nullable_to_non_nullable
 as bool,isPurchasing: null == isPurchasing ? _self.isPurchasing : isPurchasing // ignore: cast_nullable_to_non_nullable
-as bool,purchased: freezed == purchased ? _self.purchased : purchased // ignore: cast_nullable_to_non_nullable
-as List<CoinCoupon>?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as CoinPurchaseFailure?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as bool,idempotencyKey: freezed == idempotencyKey ? _self.idempotencyKey : idempotencyKey // ignore: cast_nullable_to_non_nullable
+as String?,purchase: freezed == purchase ? _self.purchase : purchase // ignore: cast_nullable_to_non_nullable
+as CoinPurchase?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -493,10 +495,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CoinProduct? product,  int quantity,  bool isLoading,  bool loadFailed,  bool isPurchasing,  List<CoinCoupon>? purchased,  CoinPurchaseFailure? failure,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CoinProductDetail? product,  bool isLoading,  bool loadFailed,  bool notFound,  bool isPurchasing,  String? idempotencyKey,  CoinPurchase? purchase,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CoinProductState() when $default != null:
-return $default(_that.product,_that.quantity,_that.isLoading,_that.loadFailed,_that.isPurchasing,_that.purchased,_that.failure,_that.errorMessage);case _:
+return $default(_that.product,_that.isLoading,_that.loadFailed,_that.notFound,_that.isPurchasing,_that.idempotencyKey,_that.purchase,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -514,10 +516,10 @@ return $default(_that.product,_that.quantity,_that.isLoading,_that.loadFailed,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CoinProduct? product,  int quantity,  bool isLoading,  bool loadFailed,  bool isPurchasing,  List<CoinCoupon>? purchased,  CoinPurchaseFailure? failure,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CoinProductDetail? product,  bool isLoading,  bool loadFailed,  bool notFound,  bool isPurchasing,  String? idempotencyKey,  CoinPurchase? purchase,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _CoinProductState():
-return $default(_that.product,_that.quantity,_that.isLoading,_that.loadFailed,_that.isPurchasing,_that.purchased,_that.failure,_that.errorMessage);case _:
+return $default(_that.product,_that.isLoading,_that.loadFailed,_that.notFound,_that.isPurchasing,_that.idempotencyKey,_that.purchase,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -534,10 +536,10 @@ return $default(_that.product,_that.quantity,_that.isLoading,_that.loadFailed,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CoinProduct? product,  int quantity,  bool isLoading,  bool loadFailed,  bool isPurchasing,  List<CoinCoupon>? purchased,  CoinPurchaseFailure? failure,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CoinProductDetail? product,  bool isLoading,  bool loadFailed,  bool notFound,  bool isPurchasing,  String? idempotencyKey,  CoinPurchase? purchase,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _CoinProductState() when $default != null:
-return $default(_that.product,_that.quantity,_that.isLoading,_that.loadFailed,_that.isPurchasing,_that.purchased,_that.failure,_that.errorMessage);case _:
+return $default(_that.product,_that.isLoading,_that.loadFailed,_that.notFound,_that.isPurchasing,_that.idempotencyKey,_that.purchase,_that.errorMessage);case _:
   return null;
 
 }
@@ -548,25 +550,17 @@ return $default(_that.product,_that.quantity,_that.isLoading,_that.loadFailed,_t
 /// @nodoc
 
 
-class _CoinProductState extends CoinProductState {
-  const _CoinProductState({this.product, this.quantity = 1, this.isLoading = false, this.loadFailed = false, this.isPurchasing = false, final  List<CoinCoupon>? purchased, this.failure, this.errorMessage}): _purchased = purchased,super._();
+class _CoinProductState implements CoinProductState {
+  const _CoinProductState({this.product, this.isLoading = false, this.loadFailed = false, this.notFound = false, this.isPurchasing = false, this.idempotencyKey, this.purchase, this.errorMessage});
   
 
-@override final  CoinProduct? product;
-@override@JsonKey() final  int quantity;
+@override final  CoinProductDetail? product;
 @override@JsonKey() final  bool isLoading;
 @override@JsonKey() final  bool loadFailed;
+@override@JsonKey() final  bool notFound;
 @override@JsonKey() final  bool isPurchasing;
- final  List<CoinCoupon>? _purchased;
-@override List<CoinCoupon>? get purchased {
-  final value = _purchased;
-  if (value == null) return null;
-  if (_purchased is EqualUnmodifiableListView) return _purchased;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(value);
-}
-
-@override final  CoinPurchaseFailure? failure;
+@override final  String? idempotencyKey;
+@override final  CoinPurchase? purchase;
 @override final  String? errorMessage;
 
 /// Create a copy of CoinProductState
@@ -579,16 +573,16 @@ _$CoinProductStateCopyWith<_CoinProductState> get copyWith => __$CoinProductStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoinProductState&&(identical(other.product, product) || other.product == product)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.loadFailed, loadFailed) || other.loadFailed == loadFailed)&&(identical(other.isPurchasing, isPurchasing) || other.isPurchasing == isPurchasing)&&const DeepCollectionEquality().equals(other._purchased, _purchased)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoinProductState&&(identical(other.product, product) || other.product == product)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.loadFailed, loadFailed) || other.loadFailed == loadFailed)&&(identical(other.notFound, notFound) || other.notFound == notFound)&&(identical(other.isPurchasing, isPurchasing) || other.isPurchasing == isPurchasing)&&(identical(other.idempotencyKey, idempotencyKey) || other.idempotencyKey == idempotencyKey)&&(identical(other.purchase, purchase) || other.purchase == purchase)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,product,quantity,isLoading,loadFailed,isPurchasing,const DeepCollectionEquality().hash(_purchased),failure,errorMessage);
+int get hashCode => Object.hash(runtimeType,product,isLoading,loadFailed,notFound,isPurchasing,idempotencyKey,purchase,errorMessage);
 
 @override
 String toString() {
-  return 'CoinProductState(product: $product, quantity: $quantity, isLoading: $isLoading, loadFailed: $loadFailed, isPurchasing: $isPurchasing, purchased: $purchased, failure: $failure, errorMessage: $errorMessage)';
+  return 'CoinProductState(product: $product, isLoading: $isLoading, loadFailed: $loadFailed, notFound: $notFound, isPurchasing: $isPurchasing, idempotencyKey: $idempotencyKey, purchase: $purchase, errorMessage: $errorMessage)';
 }
 
 
@@ -599,7 +593,7 @@ abstract mixin class _$CoinProductStateCopyWith<$Res> implements $CoinProductSta
   factory _$CoinProductStateCopyWith(_CoinProductState value, $Res Function(_CoinProductState) _then) = __$CoinProductStateCopyWithImpl;
 @override @useResult
 $Res call({
- CoinProduct? product, int quantity, bool isLoading, bool loadFailed, bool isPurchasing, List<CoinCoupon>? purchased, CoinPurchaseFailure? failure, String? errorMessage
+ CoinProductDetail? product, bool isLoading, bool loadFailed, bool notFound, bool isPurchasing, String? idempotencyKey, CoinPurchase? purchase, String? errorMessage
 });
 
 
@@ -616,16 +610,16 @@ class __$CoinProductStateCopyWithImpl<$Res>
 
 /// Create a copy of CoinProductState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? product = freezed,Object? quantity = null,Object? isLoading = null,Object? loadFailed = null,Object? isPurchasing = null,Object? purchased = freezed,Object? failure = freezed,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? product = freezed,Object? isLoading = null,Object? loadFailed = null,Object? notFound = null,Object? isPurchasing = null,Object? idempotencyKey = freezed,Object? purchase = freezed,Object? errorMessage = freezed,}) {
   return _then(_CoinProductState(
 product: freezed == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
-as CoinProduct?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
-as int,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as CoinProductDetail?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,loadFailed: null == loadFailed ? _self.loadFailed : loadFailed // ignore: cast_nullable_to_non_nullable
+as bool,notFound: null == notFound ? _self.notFound : notFound // ignore: cast_nullable_to_non_nullable
 as bool,isPurchasing: null == isPurchasing ? _self.isPurchasing : isPurchasing // ignore: cast_nullable_to_non_nullable
-as bool,purchased: freezed == purchased ? _self._purchased : purchased // ignore: cast_nullable_to_non_nullable
-as List<CoinCoupon>?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as CoinPurchaseFailure?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as bool,idempotencyKey: freezed == idempotencyKey ? _self.idempotencyKey : idempotencyKey // ignore: cast_nullable_to_non_nullable
+as String?,purchase: freezed == purchase ? _self.purchase : purchase // ignore: cast_nullable_to_non_nullable
+as CoinPurchase?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

@@ -6,7 +6,9 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _i687;
 
-import 'package:data/src/coin/repository/coin_repository_impl.dart' as _i784;
+import 'package:data/src/coin/network/api/coin_api_service.dart' as _i93;
+import 'package:data/src/coin/network/repository/coin_repository_impl.dart'
+    as _i877;
 import 'package:data/src/contract/contract_service.dart' as _i930;
 import 'package:data/src/contract/repository/contract_repository_impl.dart'
     as _i359;
@@ -65,7 +67,6 @@ class DataPackageModule extends _i526.MicroPackageModule {
       instanceName: 'myUzblocalesecurityBox01',
       preResolve: true,
     );
-    gh.lazySingleton<_i494.CoinRepository>(() => _i784.CoinRepositoryImpl());
     gh.lazySingleton<String>(
       () => networkModule.devApiUrl,
       instanceName: 'baseUrl',
@@ -86,6 +87,7 @@ class DataPackageModule extends _i526.MicroPackageModule {
           gh<String>(instanceName: 'baseUrl'),
           gh<_i934.Alice>(),
         ));
+    gh.factory<_i93.CoinApiService>(() => _i93.CoinApiService(gh<_i811.Dio>()));
     gh.factory<_i930.ContractService>(
         () => _i930.ContractService(gh<_i811.Dio>()));
     gh.factory<_i79.DevicesApiService>(
@@ -101,6 +103,8 @@ class DataPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i1015.SearchApiService>(
         () => _i1015.SearchApiService(gh<_i361.Dio>()));
     gh.factory<_i926.RestService>(() => _i926.RestService(gh<_i811.Dio>()));
+    gh.lazySingleton<_i494.CoinRepository>(
+        () => _i877.CoinRepositoryImpl(gh<_i93.CoinApiService>()));
     gh.factory<_i494.MuseumRepository>(
         () => _i47.MuseumRepositoryImpl(gh<_i672.MuseumApiService>()));
     gh.factory<_i494.DevicesRepository>(

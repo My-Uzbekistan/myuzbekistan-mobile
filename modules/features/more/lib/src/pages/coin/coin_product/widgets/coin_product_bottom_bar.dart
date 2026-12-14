@@ -1,35 +1,25 @@
 import 'package:component_res/component_res.dart';
 import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:more/src/core/extension.dart';
 
 class CoinProductBottomBar extends StatelessWidget {
-  final CoinProduct product;
-  final int quantity;
-  final int maxQuantity;
-  final int total;
-  final int balance;
+  final CoinProductDetail product;
   final bool isPurchasing;
-  final ValueChanged<int> onQuantityChanged;
-  final VoidCallback onBuy;
+  final VoidCallback onGet;
 
   const CoinProductBottomBar({
     super.key,
     required this.product,
-    required this.quantity,
-    required this.maxQuantity,
-    required this.total,
-    required this.balance,
     required this.isPurchasing,
-    required this.onQuantityChanged,
-    required this.onBuy,
+    required this.onGet,
   });
 
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
-    final shortage = total - balance;
+    final shortage = product.shortage;
+    final showShortage = product.available && shortage > 0;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -37,28 +27,28 @@ class CoinProductBottomBar extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
           child: Row(
+            spacing: 6,
             children: [
               Expanded(
                 child:
-                    shortage > 0 && product.isAvailable
+                    showShortage
                         ? Text(
                           context.localization.coinNotEnough(
                             CoinAmountText.format(shortage),
                           ),
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ).bodySm(color: colors.colors.red)
                         : Text(
-                          context.localization.coinTotal,
+                          context.localization.coinYourBalance,
                         ).bodyMd(color: colors.textIconColor.secondary),
               ),
               const CoinIcon(size: 20),
-              const SizedBox(width: 6),
               CoinAmountText(
-                amount: total,
+                amount: product.balance,
                 style: CustomTypography.labelLg.copyWith(
                   color:
-                      shortage > 0
+                      showShortage
                           ? colors.colors.red
                           : colors.textIconColor.primary,
                 ),
@@ -68,22 +58,11 @@ class CoinProductBottomBar extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            spacing: 12,
-            children: [
-              if (product.isAvailable) _stepper(context),
-              Expanded(
-                child: AppActionButton(
-                  actionText:
-                      product.isAvailable
-                          ? context.localization.coinBuy
-                          : context.localization.coinOutOfStock,
-                  isLoading: isPurchasing,
-                  disable: !product.isAvailable || shortage > 0,
-                  onPressed: onBuy,
-                ),
-              ),
-            ],
+          child: AppActionButton(
+            actionText: _actionText(context),
+            isLoading: isPurchasing,
+            disable: !product.canPurchase,
+            onPressed: onGet,
           ),
         ),
         SizedBox(height: MediaQuery.paddingOf(context).bottom + 8),
@@ -95,74 +74,12 @@ class CoinProductBottomBar extends StatelessWidget {
     );
   }
 
-  Widget _stepper(BuildContext context) {
-    final colors = context.appColors;
-    final canDecrease = quantity > 1 && !isPurchasing;
-    final canIncrease = quantity < maxQuantity && !isPurchasing;
-
-    return Container(
-      height: 44,
-      decoration: BoxDecoration(
-        color: colors.fill.quaternary,
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _stepButton(
-            context,
-            glyph: CartGlyph.minus,
-            enabled: canDecrease,
-            onTap: () => onQuantityChanged(quantity - 1),
-          ),
-          SizedBox(
-            width: 28,
-            child: Text(
-              "$quantity",
-              textAlign: TextAlign.center,
-            ).labelMd(color: colors.textIconColor.primary),
-          ),
-          _stepButton(
-            context,
-            glyph: CartGlyph.plus,
-            enabled: canIncrease,
-            onTap: () => onQuantityChanged(quantity + 1),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _stepButton(
-    BuildContext context, {
-    required CartGlyph glyph,
-    required bool enabled,
-    required VoidCallback onTap,
-  }) {
-    final color = context.appColors.textIconColor.primary;
-    return Semantics(
-      button: true,
-      enabled: enabled,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap:
-            enabled
-                ? () {
-                  HapticFeedback.selectionClick();
-                  onTap();
-                }
-                : null,
-        child: SizedBox(
-          width: 44,
-          height: 44,
-          child: Center(
-            child: CartGlyphIcon(
-              glyph: glyph,
-              color: enabled ? color : color.withValues(alpha: 0.3),
-            ),
-          ),
-        ),
-      ),
-    );
+  String _actionText(BuildContext context) {
+    if (!product.available) {
+      return product.unavailableReason == CoinUnavailableReason.limitReached
+          ? context.localization.coinLimitReached
+          : context.localization.coinOutOfStock;
+    }
+    return "${context.localization.coinGet} · ${CoinAmountText.format(product.price)}";
   }
 }
