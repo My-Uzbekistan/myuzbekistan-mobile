@@ -215,6 +215,9 @@ mixin FeatureTravelRouter {
       path: AppNavPath.travel.travelDetail.path,
       name: AppNavPath.travel.travelDetail.name,
       pageBuilder: (context, state) {
+        final contentId =
+            parseInt(state.uri.queryParameters["contentId"]) ?? 0;
+        final extra = state.extra;
         return buildSlideTransitionPage(
           context: context,
           state: state,
@@ -225,21 +228,19 @@ mixin FeatureTravelRouter {
                     (context) =>
                         getIt<DetailBloc>()..add(
                           DetailBlocEvent.initial(
-                            content: state.extra as ContentDetail?,
-                            contentId:
-                                "${state.uri.queryParameters["contentId"]}",
+                            content: extra is ContentDetail ? extra : null,
+                            contentId: "$contentId",
                           ),
-                        ), // DetailPage(),
+                        ),
               ),
               BlocProvider(
                 create:
                     (context) =>
                         getIt<ReviewBloc>()..add(
                           ReviewEvent.loadReviewsByContentId(
-                            contentId:
-                                state.uri.queryParameters["contentId"]!.toInt(),
+                            contentId: contentId,
                           ),
-                        ), // DetailPage(),
+                        ),
               ),
             ],
             child: DetailPage(),

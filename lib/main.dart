@@ -43,7 +43,9 @@ Future<void> nearbyPlacesBackgroundMain() async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   configureAndroidPhotoPicker();
-  AppLinkRouter.init();
+  AppLinkRouter.init(
+    isAuthorized: () => getIt<SecurityStorage>().getAccessToken() != null,
+  );
   await LiquidGlassWidgets.initialize();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -56,6 +58,9 @@ Future<void> main() async {
   NotificationService().subscribeToTopic();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   getIt<NearbyPlacesService>().init();
+  await NotificationService().listenNotification(
+    onOpened: (message) => AppLinkRouter.openPush(message.data),
+  );
   // Edge-to-edge'ni GLOBAL yoqamiz: tizim nav paneli transparent bo'lib,
   // kontent/gradient uning ortiga chizilishi uchun. Splash o'zi ham buni
   // yoqadi, lekin bu yerda global yoqilgani boshqa ekranlarga ham kafolat beradi.

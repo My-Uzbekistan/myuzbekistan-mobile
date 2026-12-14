@@ -10,6 +10,7 @@ import '../navigation.dart';
 part 'action_opener.dart';
 part 'context_extension.dart';
 part 'link_router.dart';
+part 'push_action.dart';
 part 'root_nav_path.dart';
 part 'feature_travel/feature_travel_nav_extensions.dart';
 part 'feature_travel/feature_travel_nav_path.dart';

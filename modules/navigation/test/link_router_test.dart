@@ -76,4 +76,65 @@ void main() {
       isTrue,
     );
   });
+
+  test('push spec havolalari route location ga aylanadi', () {
+    expect(
+      AppLinkRouter.locationOf(Uri.parse('https://myuzb.uz/prayer-times')),
+      '/prayer_times',
+    );
+    expect(
+      AppLinkRouter.locationOf(Uri.parse('https://myuzb.uz/region/7')),
+      '/home?regionId=7',
+    );
+    expect(
+      AppLinkRouter.locationOf(Uri.parse('https://myuzb.uz/detail?regionId=7')),
+      '/home?regionId=7',
+    );
+    expect(
+      AppLinkRouter.locationOf(
+        Uri.parse('https://myuzb.uz/notifications?notificationId=9'),
+      ),
+      '/notifications?notificationId=9',
+    );
+    expect(
+      AppLinkRouter.locationOf(
+        Uri.parse(
+          'https://myuzb.uz/webViewPage?title=MENU&actionUrl=https%3A%2F%2Fmenuuzbekistan.uz%2Frestaurant%2Fplov-house%3Flang%3Duz',
+        ),
+      ),
+      '/webViewPage?title=MENU&actionUrl=https%3A%2F%2Fmenuuzbekistan.uz%2Frestaurant%2Fplov-house%3Flang%3Duz',
+    );
+  });
+
+  test('push data dan havola tanlanadi', () {
+    expect(
+      AppLinkRouter.pushLink({
+        'type': 'nearby',
+        'action': 'open_content',
+        'contentId': '123',
+        'deeplink': 'https://myuzb.uz/detail?contentId=123',
+      }),
+      'https://myuzb.uz/detail?contentId=123',
+    );
+    expect(
+      AppLinkRouter.pushLink({'action': 'open_content', 'contentId': '123'}),
+      '/detail?contentId=123',
+    );
+    final webview = Uri.parse(
+      AppLinkRouter.pushLink({
+        'action': 'open_webview',
+        'url': 'https://menuuzbekistan.uz/restaurant/plov-house?lang=uz',
+      }),
+    );
+    expect(webview.path, '/webViewPage');
+    expect(
+      webview.queryParameters['actionUrl'],
+      'https://menuuzbekistan.uz/restaurant/plov-house?lang=uz',
+    );
+    expect(AppLinkRouter.pushLink({'type': 'news'}), '/notifications');
+    expect(
+      AppLinkRouter.pushLink({'action': 'open_content', 'contentId': 'null'}),
+      '/notifications',
+    );
+  });
 }
