@@ -950,4 +950,7 @@ class FeatureTravelLocalizationsEn extends FeatureTravelLocalizations {
 
   @override
   String get favorites_empty_message => 'Tap the heart to save a place';
+
+  @override
+  String get coinBalance => 'Coin balance';
 }

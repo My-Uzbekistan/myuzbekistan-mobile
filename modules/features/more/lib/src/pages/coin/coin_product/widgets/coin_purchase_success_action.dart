@@ -1,0 +1,1 @@
+enum CoinPurchaseSuccessAction { showCoupon, continueShopping }

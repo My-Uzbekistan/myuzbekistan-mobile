@@ -72,3 +72,8 @@ export 'src/components/sheet_grabber/sheet_grabber.dart';
 export 'src/components/map/map_location_pin.dart';
 export 'src/components/map/map_pan_recognizer.dart';
 export 'src/components/map/map_style_service.dart';
+
+export 'src/components/coin/coin_icon.dart';
+export 'src/components/coin/coin_amount_text.dart';
+export 'src/components/coin/coin_balance_chip.dart';
+export 'src/components/coin/coin_glow_background.dart';

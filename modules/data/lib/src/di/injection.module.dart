@@ -6,6 +6,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _i687;
 
+import 'package:data/src/coin/repository/coin_repository_impl.dart' as _i784;
 import 'package:data/src/contract/contract_service.dart' as _i930;
 import 'package:data/src/contract/repository/contract_repository_impl.dart'
     as _i359;
@@ -64,6 +65,7 @@ class DataPackageModule extends _i526.MicroPackageModule {
       instanceName: 'myUzblocalesecurityBox01',
       preResolve: true,
     );
+    gh.lazySingleton<_i494.CoinRepository>(() => _i784.CoinRepositoryImpl());
     gh.lazySingleton<String>(
       () => networkModule.devApiUrl,
       instanceName: 'baseUrl',

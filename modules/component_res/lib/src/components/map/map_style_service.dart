@@ -10,7 +10,7 @@ class MapStyleService {
 
   static Future<void> load() {
     return _loading ??= rootBundle
-        .loadString("packages/component_res/${Assets.mapStyle.nightTheme}")
+        .loadString(Assets.mapStyle.nightTheme)
         .then((style) => _dark = style);
   }
 

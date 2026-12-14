@@ -97,4 +97,23 @@ class FeatureMoreNavExtension {
       queryParameters: {"pdfUrl": pdfUrl},
     );
   }
+
+  void pushCoinMarketPage() {
+    _context.pushType(AppNavPath.more.coinMarket);
+  }
+
+  Future<T?> pushCoinProductPage<T>({required int productId}) {
+    return _context.pushType<T>(
+      AppNavPath.more.coinProduct,
+      queryParameters: {"productId": "$productId"},
+    );
+  }
+
+  void pushCoinCouponsPage() {
+    _context.pushType(AppNavPath.more.coinCoupons);
+  }
+
+  void pushCoinCouponDetailPage({required CoinCoupon coupon}) {
+    _context.pushType(AppNavPath.more.coinCouponDetail, extra: coupon);
+  }
 }

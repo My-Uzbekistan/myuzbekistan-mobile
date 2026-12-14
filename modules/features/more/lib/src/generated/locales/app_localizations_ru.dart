@@ -479,4 +479,153 @@ class FeatureMoreLocalizationsRu extends FeatureMoreLocalizations {
 
   @override
   String get pin_invalid => 'Неверный PIN-код';
+
+  @override
+  String get coinBalance => 'Баланс коинов';
+
+  @override
+  String get coinMarketTitle => 'Coin Market';
+
+  @override
+  String get coinMarketCardSubtitle => 'Обменивайте коины на подписки и купоны';
+
+  @override
+  String get coinMarketCardAction => 'В магазин';
+
+  @override
+  String get coinMyCoupons => 'Мои купоны';
+
+  @override
+  String get coinHowToEarn =>
+      'Коины начисляются за поездки, покупки и активность в приложении';
+
+  @override
+  String get coinYourBalance => 'Ваш баланс';
+
+  @override
+  String get coinCategoryAll => 'Все';
+
+  @override
+  String coinCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'subscription': 'Подписки',
+      'food': 'Еда',
+      'travel': 'Путешествия',
+      'shopping': 'Покупки',
+      'entertainment': 'Развлечения',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get coinProductsEmpty => 'В этом разделе пока нет товаров';
+
+  @override
+  String get coinOutOfStock => 'Нет в наличии';
+
+  @override
+  String coinLeftCount(Object count) {
+    return 'Осталось $count';
+  }
+
+  @override
+  String get coinAboutProduct => 'О купоне';
+
+  @override
+  String get coinTerms => 'Условия использования';
+
+  @override
+  String coinValidity(Object days) {
+    return 'Действует $days дн. после покупки';
+  }
+
+  @override
+  String get coinBuy => 'Купить';
+
+  @override
+  String get coinTotal => 'Итого';
+
+  @override
+  String coinNotEnough(Object amount) {
+    return 'Не хватает $amount коинов';
+  }
+
+  @override
+  String get coinPurchaseConfirmTitle => 'Подтвердите покупку';
+
+  @override
+  String coinPurchaseConfirmMessage(String title, int quantity, String total) {
+    return 'За «$title» × $quantity с баланса спишется $total коинов';
+  }
+
+  @override
+  String get coinConfirm => 'Подтвердить';
+
+  @override
+  String get coinPurchaseSuccessTitle => 'Купон ваш!';
+
+  @override
+  String get coinPurchaseSuccessMessage =>
+      'Промокод сохранён в разделе «Мои купоны»';
+
+  @override
+  String get coinShowCoupon => 'Посмотреть купон';
+
+  @override
+  String get coinContinueShopping => 'Продолжить покупки';
+
+  @override
+  String get coinErrorInsufficient => 'Недостаточно коинов';
+
+  @override
+  String get coinErrorOutOfStock => 'Товар закончился';
+
+  @override
+  String get coinCouponsActive => 'Активные';
+
+  @override
+  String get coinCouponsArchive => 'Архив';
+
+  @override
+  String get coinCouponsEmptyTitle => 'Купонов нет';
+
+  @override
+  String get coinCouponsEmptyMessage => 'Получите первый купон в Coin Market';
+
+  @override
+  String get coinGoToMarket => 'Перейти в Coin Market';
+
+  @override
+  String coinCouponStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'active': 'Активен',
+      'used': 'Использован',
+      'expired': 'Истёк',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String coinValidUntil(Object date) {
+    return 'Действует до $date';
+  }
+
+  @override
+  String get coinPromoCode => 'Промокод';
+
+  @override
+  String get coinCopy => 'Копировать';
+
+  @override
+  String get coinCopied => 'Промокод скопирован';
+
+  @override
+  String coinPurchasedAt(Object date) {
+    return 'Дата покупки: $date';
+  }
+
+  @override
+  String get coinPrice => 'Цена';
 }

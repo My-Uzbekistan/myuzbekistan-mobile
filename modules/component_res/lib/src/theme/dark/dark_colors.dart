@@ -93,6 +93,11 @@ class DarkColors extends _BaseColors {
         giftSurface: const Color(0xff143327),
         aqiModerateLabel: const Color(0xff4d3d0e),
         aqiHazardous: const Color(0xff453442),
+        coin: const Color(0xffffb21e),
+        coinLight: const Color(0xffffe08a),
+        coinDark: const Color(0xffc46f00),
+        coinSurface: const Color(0xff241a4d),
+        coinGlow: const Color(0xff7d5cff),
       );
 
   @override

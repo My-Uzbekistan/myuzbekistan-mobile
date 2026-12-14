@@ -1,0 +1,1 @@
+enum CoinPurchaseFailure { insufficientBalance, outOfStock }

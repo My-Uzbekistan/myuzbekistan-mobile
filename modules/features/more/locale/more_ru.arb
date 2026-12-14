@@ -149,5 +149,57 @@
   "nearbyPlacesPermissionDenied": "Чтобы функция работала, в настройках телефона откройте MyUzbekistan → Геопозиция и выберите «Всегда».",
   "nearbyPlacesTrackingTitle": "Интересные места рядом",
   "nearbyPlacesTrackingText": "Подскажем об интересных местах рядом с вами",
-  "pin_invalid": "Неверный PIN-код"
+  "pin_invalid": "Неверный PIN-код",
+  "coinBalance": "Баланс коинов",
+  "coinMarketTitle": "Coin Market",
+  "coinMarketCardSubtitle": "Обменивайте коины на подписки и купоны",
+  "coinMarketCardAction": "В магазин",
+  "coinMyCoupons": "Мои купоны",
+  "coinHowToEarn": "Коины начисляются за поездки, покупки и активность в приложении",
+  "coinYourBalance": "Ваш баланс",
+  "coinCategoryAll": "Все",
+  "coinCategory": "{category, select, subscription{Подписки} food{Еда} travel{Путешествия} shopping{Покупки} entertainment{Развлечения} other{}}",
+  "coinProductsEmpty": "В этом разделе пока нет товаров",
+  "coinOutOfStock": "Нет в наличии",
+  "coinLeftCount": "Осталось {count}",
+  "coinAboutProduct": "О купоне",
+  "coinTerms": "Условия использования",
+  "coinValidity": "Действует {days} дн. после покупки",
+  "coinBuy": "Купить",
+  "coinTotal": "Итого",
+  "coinNotEnough": "Не хватает {amount} коинов",
+  "coinPurchaseConfirmTitle": "Подтвердите покупку",
+  "coinPurchaseConfirmMessage": "За «{title}» × {quantity} с баланса спишется {total} коинов",
+  "@coinPurchaseConfirmMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "coinConfirm": "Подтвердить",
+  "coinPurchaseSuccessTitle": "Купон ваш!",
+  "coinPurchaseSuccessMessage": "Промокод сохранён в разделе «Мои купоны»",
+  "coinShowCoupon": "Посмотреть купон",
+  "coinContinueShopping": "Продолжить покупки",
+  "coinErrorInsufficient": "Недостаточно коинов",
+  "coinErrorOutOfStock": "Товар закончился",
+  "coinCouponsActive": "Активные",
+  "coinCouponsArchive": "Архив",
+  "coinCouponsEmptyTitle": "Купонов нет",
+  "coinCouponsEmptyMessage": "Получите первый купон в Coin Market",
+  "coinGoToMarket": "Перейти в Coin Market",
+  "coinCouponStatus": "{status, select, active{Активен} used{Использован} expired{Истёк} other{}}",
+  "coinValidUntil": "Действует до {date}",
+  "coinPromoCode": "Промокод",
+  "coinCopy": "Копировать",
+  "coinCopied": "Промокод скопирован",
+  "coinPurchasedAt": "Дата покупки: {date}",
+  "coinPrice": "Цена"
 }

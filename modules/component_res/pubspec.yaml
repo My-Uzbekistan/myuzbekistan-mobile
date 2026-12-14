@@ -41,6 +41,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   extended_image: ^10.0.1
+  rive: ^0.14.11
 
 dev_dependencies:
   flutter_test:
@@ -70,6 +71,7 @@ flutter:
      - assets/map_style/
      - assets/flags/
      - assets/splash/
+     - assets/rive/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
