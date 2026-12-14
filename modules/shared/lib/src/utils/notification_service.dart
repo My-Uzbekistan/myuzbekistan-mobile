@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:domain/domain.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared/shared.dart';
 import 'package:uzbekistan_travel/di/injection.dart';
@@ -151,8 +151,14 @@ class NotificationService {
   }
 
   Future<void> init() async {
-    requestPermission();
-
+    final settings = await requestPermission();
+    if (!kDebugMode) return;
+    debugPrint("Notification permission: ${settings.authorizationStatus.name}");
+    try {
+      debugPrint("FCM token: ${await _messaging.getToken()}");
+    } catch (e) {
+      debugPrint("FCM token unavailable: $e");
+    }
   }
 
   Future<void> subscribeToTopic() async {

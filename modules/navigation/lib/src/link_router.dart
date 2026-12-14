@@ -18,6 +18,7 @@ abstract class AppLinkRouter {
     AppNavPath.more.authPhonePage.name,
     AppNavPath.more.authVerification.name,
     AppNavPath.more.changeLang.name,
+    AppNavPath.more.selectLangPage.name,
   };
 
   static void init({required bool Function() isAuthorized}) {
