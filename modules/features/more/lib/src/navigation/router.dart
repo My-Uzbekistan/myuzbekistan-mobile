@@ -25,9 +25,12 @@ import '../pages/profile_page/pages/change_locale.dart';
 import '../pages/profile_page/pages/change_theme_page.dart';
 import '../pages/shell_more/pages/emergancy_contacts.dart';
 import '../pages/web_view/web_view_page.dart';
-import '../pages/coin/coin_coupon_detail/coin_coupon_detail_page.dart';
-import '../pages/coin/coin_coupons/bloc/coin_coupons_bloc.dart';
-import '../pages/coin/coin_coupons/coin_coupons_page.dart';
+import '../pages/coin/coin_history/bloc/coin_history_bloc.dart';
+import '../pages/coin/coin_history/coin_history_page.dart';
+import '../pages/coin/coin_order_detail/bloc/coin_order_detail_bloc.dart';
+import '../pages/coin/coin_order_detail/coin_order_detail_page.dart';
+import '../pages/coin/coin_orders/bloc/coin_orders_bloc.dart';
+import '../pages/coin/coin_orders/coin_orders_page.dart';
 import '../pages/coin/coin_market/bloc/coin_market_bloc.dart';
 import '../pages/coin/coin_market/coin_market_page.dart';
 import '../pages/coin/coin_product/bloc/coin_product_bloc.dart';
@@ -108,13 +111,13 @@ mixin FeatureMoreRouter {
       name: AppNavPath.more.authPhonePage.name,
       pageBuilder:
           (context, state) => buildSlideTransitionPage(
-        child: BlocProvider(
-          create: (context) => getIt<AuthPhoneBloc>(),
-          child: AuthPhonePage(),
-        ),
-        context: context,
-        state: state,
-      ),
+            child: BlocProvider(
+              create: (context) => getIt<AuthPhoneBloc>(),
+              child: AuthPhonePage(),
+            ),
+            context: context,
+            state: state,
+          ),
     ),
     GoRoute(
       path: AppNavPath.more.authPage.path,
@@ -123,7 +126,9 @@ mixin FeatureMoreRouter {
         final slideAlign = state.uri.queryParameters["slideAlign"];
         final child = BlocProvider(
           create: (context) => getIt<AuthBlock>(),
-          child: AuthPage(),
+          child: AuthPage(
+            redirect: parseString(state.uri.queryParameters["redirect"]),
+          ),
         );
 
         // Til tanlash / birinchi ochilish oqimida (slideAlign yo'q) — butun
@@ -135,7 +140,12 @@ mixin FeatureMoreRouter {
             transitionDuration: const Duration(milliseconds: 400),
             reverseTransitionDuration: const Duration(milliseconds: 300),
             child: child,
-            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            transitionsBuilder: (
+              context,
+              animation,
+              secondaryAnimation,
+              child,
+            ) {
               return FadeTransition(
                 opacity: animation,
                 alwaysIncludeSemantics: false,
@@ -256,8 +266,7 @@ mixin FeatureMoreRouter {
       pageBuilder:
           (context, state) => buildSlideTransitionPage(
             child: BlocProvider(
-              create:
-                  (ctx) => getIt<DevicesBloc>()..add(DevicesEvent.fetch()),
+              create: (ctx) => getIt<DevicesBloc>()..add(DevicesEvent.fetch()),
               child: const DevicesPage(),
             ),
             context: context,
@@ -292,8 +301,7 @@ mixin FeatureMoreRouter {
       path: AppNavPath.more.coinProduct.path,
       name: AppNavPath.more.coinProduct.name,
       pageBuilder: (context, state) {
-        final productId =
-            parseInt(state.uri.queryParameters["productId"]) ?? 0;
+        final productId = parseInt(state.uri.queryParameters["productId"]) ?? 0;
         return buildSlideTransitionPage(
           child: BlocProvider(
             create:
@@ -308,26 +316,53 @@ mixin FeatureMoreRouter {
       },
     ),
     GoRoute(
-      path: AppNavPath.more.coinCoupons.path,
-      name: AppNavPath.more.coinCoupons.name,
+      path: AppNavPath.more.coinOrders.path,
+      name: AppNavPath.more.coinOrders.name,
       pageBuilder:
           (context, state) => buildSlideTransitionPage(
             child: BlocProvider(
               create:
-                  (ctx) =>
-                      getIt<CoinCouponsBloc>()..add(CoinCouponsEvent.load()),
-              child: const CoinCouponsPage(),
+                  (ctx) => getIt<CoinOrdersBloc>()..add(CoinOrdersEvent.load()),
+              child: const CoinOrdersPage(),
             ),
             context: context,
             state: state,
           ),
     ),
     GoRoute(
-      path: AppNavPath.more.coinCouponDetail.path,
-      name: AppNavPath.more.coinCouponDetail.name,
+      path: AppNavPath.more.coinOrderDetail.path,
+      name: AppNavPath.more.coinOrderDetail.name,
+      pageBuilder: (context, state) {
+        final orderId = parseInt(state.uri.queryParameters["orderId"]) ?? 0;
+        final extra = state.extra;
+        return buildSlideTransitionPage(
+          child: BlocProvider(
+            create:
+                (ctx) =>
+                    getIt<CoinOrderDetailBloc>()..add(
+                      CoinOrderDetailEvent.load(
+                        orderId: orderId,
+                        initial: extra is CoinOrder ? extra : null,
+                      ),
+                    ),
+            child: CoinOrderDetailPage(orderId: orderId),
+          ),
+          context: context,
+          state: state,
+        );
+      },
+    ),
+    GoRoute(
+      path: AppNavPath.more.coinHistory.path,
+      name: AppNavPath.more.coinHistory.name,
       pageBuilder:
           (context, state) => buildSlideTransitionPage(
-            child: CoinCouponDetailPage(coupon: state.extra as CoinCoupon),
+            child: BlocProvider(
+              create:
+                  (ctx) =>
+                      getIt<CoinHistoryBloc>()..add(CoinHistoryEvent.load()),
+              child: const CoinHistoryPage(),
+            ),
             context: context,
             state: state,
           ),

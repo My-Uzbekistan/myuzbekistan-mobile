@@ -8,4 +8,5 @@ enum AppRefreshTopic {
   contentFavorites,
   devices,
   premium,
+  rewards,
 }

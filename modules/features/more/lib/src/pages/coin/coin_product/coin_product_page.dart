@@ -6,9 +6,10 @@ import 'package:more/src/core/extension.dart';
 import 'package:navigation/navigation.dart';
 import 'package:shared/shared.dart' hide Toast;
 
+import '../widgets/coin_gift_image.dart';
+import '../widgets/coin_guard.dart';
 import 'bloc/coin_product_bloc.dart';
 import 'widgets/coin_product_bottom_bar.dart';
-import 'widgets/coin_product_info.dart';
 import 'widgets/coin_product_summary.dart';
 import 'widgets/coin_purchase_success_action.dart';
 import 'widgets/coin_purchase_success_sheet.dart';
@@ -23,163 +24,145 @@ class CoinProductPage extends StatelessWidget {
     final bloc = context.read<CoinProductBloc>();
     final imageHeight = MediaQuery.sizeOf(context).width * 3 / 4;
 
-    return BlocConsumer<CoinProductBloc, CoinProductState>(
-      bloc: bloc,
-      listenWhen:
-          (previous, current) =>
-              (current.errorMessage != null &&
-                  previous.errorMessage != current.errorMessage) ||
-              (current.failure != null &&
-                  previous.failure != current.failure) ||
-              (current.purchased != null &&
-                  previous.purchased != current.purchased),
-      listener: (context, state) {
-        final purchased = state.purchased;
-        if (purchased != null && purchased.isNotEmpty) {
-          _onPurchased(context, purchased);
-          return;
-        }
-        final failure = state.failure;
-        if (failure != null) {
-          Toast.showToast(_failureText(context, failure));
-          return;
-        }
-        Toast.showToast(state.errorMessage!);
-      },
-      builder: (context, state) {
-        final product = state.product;
+    return CoinGuard(
+      child: BlocConsumer<CoinProductBloc, CoinProductState>(
+        bloc: bloc,
+        listenWhen:
+            (previous, current) =>
+                (current.errorMessage != null &&
+                    previous.errorMessage != current.errorMessage) ||
+                (current.purchase != null &&
+                    previous.purchase != current.purchase),
+        listener: (context, state) {
+          final purchase = state.purchase;
+          if (purchase != null) {
+            _onPurchased(context, purchase.order);
+            return;
+          }
+          CoinGuard.showError(context, state.errorMessage!);
+        },
+        builder: (context, state) {
+          final product = state.product;
 
-        return Scaffold(
-          backgroundColor: context.appColors.background.underlayer,
-          body: Stack(
-            children: [
-              RefreshIndicator.adaptive(
-                displacement: MediaQuery.paddingOf(context).top + 48,
-                onRefresh: () async {
-                  bloc.add(CoinProductEvent.load(productId: productId));
-                  await bloc.stream.firstWhere((state) => !state.isLoading);
-                },
-                child: CustomScrollView(
-                  physics: const BouncingScrollPhysics(
-                    parent: AlwaysScrollableScrollPhysics(),
-                  ),
-                  slivers: [
-                    SliverStack(
-                      children: [
-                        SliverAppBar(
-                          expandedHeight: imageHeight,
-                          stretch: true,
-                          automaticallyImplyLeading: false,
-                          scrolledUnderElevation: 0,
-                          elevation: 0,
-                          toolbarHeight: 0,
-                          collapsedHeight: 0,
-                          backgroundColor: Colors.transparent,
-                          systemOverlayStyle: context.systemUiOverlyStyle
-                              .copyWith(statusBarBrightness: Brightness.dark),
-                          flexibleSpace: FlexibleSpaceBar(
-                            collapseMode: CollapseMode.parallax,
-                            stretchModes: const [StretchMode.zoomBackground],
-                            background: ColoredBox(
-                              color: context.appColors.fill.quaternary,
-                              child:
+          return Scaffold(
+            backgroundColor: context.appColors.background.underlayer,
+            body: Stack(
+              children: [
+                RefreshIndicator.adaptive(
+                  displacement: MediaQuery.paddingOf(context).top + 48,
+                  onRefresh: () async {
+                    bloc.add(CoinProductEvent.load(productId: productId));
+                    await bloc.stream.firstWhere((state) => !state.isLoading);
+                  },
+                  child: CustomScrollView(
+                    physics: const BouncingScrollPhysics(
+                      parent: AlwaysScrollableScrollPhysics(),
+                    ),
+                    slivers: [
+                      SliverStack(
+                        children: [
+                          SliverAppBar(
+                            expandedHeight: imageHeight,
+                            stretch: true,
+                            automaticallyImplyLeading: false,
+                            scrolledUnderElevation: 0,
+                            elevation: 0,
+                            toolbarHeight: 0,
+                            collapsedHeight: 0,
+                            backgroundColor: Colors.transparent,
+                            systemOverlayStyle: context.systemUiOverlyStyle
+                                .copyWith(statusBarBrightness: Brightness.dark),
+                            flexibleSpace: FlexibleSpaceBar(
+                              collapseMode: CollapseMode.parallax,
+                              stretchModes: const [StretchMode.zoomBackground],
+                              background:
                                   product == null
-                                      ? const SizedBox.shrink()
-                                      : AppNetworkImage(
-                                        product.image,
-                                        fit: BoxFit.cover,
+                                      ? ColoredBox(
+                                        color:
+                                            context.appColors.fill.quaternary,
+                                      )
+                                      : CoinGiftImage(
+                                        url: product.image,
+                                        iconSize: 96,
                                       ),
                             ),
                           ),
-                        ),
-                        SliverPositioned.fill(
-                          top: 0,
-                          bottom: -1,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Container(
-                                height: 24,
-                                decoration: BoxDecoration(
-                                  color:
-                                      context.appColors.background.elevation1,
-                                  borderRadius: const BorderRadius.vertical(
-                                    top: Radius.circular(24),
+                          SliverPositioned.fill(
+                            top: 0,
+                            bottom: -1,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Container(
+                                  height: 24,
+                                  decoration: BoxDecoration(
+                                    color:
+                                        context.appColors.background.elevation1,
+                                    borderRadius: const BorderRadius.vertical(
+                                      top: Radius.circular(24),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    SliverToBoxAdapter(child: _content(context, state)),
-                  ],
-                ),
-              ),
-              Positioned(
-                top: MediaQuery.paddingOf(context).top + 8,
-                left: 16,
-                child: RoundedButton.arrowLeft(onPressed: () => context.pop()),
-              ),
-            ],
-          ),
-          bottomNavigationBar:
-              product == null
-                  ? null
-                  : BlocBuilder<CoinBalanceCubit, int>(
-                    builder:
-                        (context, balance) => CoinProductBottomBar(
-                          product: product,
-                          quantity: state.quantity,
-                          maxQuantity: state.maxQuantity,
-                          total: state.total,
-                          balance: balance,
-                          isPurchasing: state.isPurchasing,
-                          onQuantityChanged:
-                              (quantity) => bloc.add(
-                                CoinProductEvent.changeQuantity(
-                                  quantity: quantity,
-                                ),
-                              ),
-                          onBuy:
-                              () => AuthCheck.authCheck(
-                                authSuccess:
-                                    () => _confirmPurchase(
-                                      context,
-                                      state,
-                                      product,
-                                    ),
-                                unauthorized: () => context.more.pushAuthPage(),
-                              ),
-                        ),
+                        ],
+                      ),
+                      SliverToBoxAdapter(child: _content(context, state)),
+                    ],
                   ),
-        );
-      },
+                ),
+                Positioned(
+                  top: MediaQuery.paddingOf(context).top + 8,
+                  left: 16,
+                  child: RoundedButton.arrowLeft(
+                    onPressed: () => context.pop(),
+                  ),
+                ),
+              ],
+            ),
+            bottomNavigationBar:
+                product == null || state.notFound
+                    ? null
+                    : CoinProductBottomBar(
+                      product: product,
+                      isPurchasing: state.isPurchasing,
+                      onGet: () => _confirmPurchase(context, product),
+                    ),
+          );
+        },
+      ),
     );
   }
 
   Widget _content(BuildContext context, CoinProductState state) {
     final product = state.product;
-    if (product == null) {
+    if (product == null || state.notFound) {
       return Container(
         height: 320,
         color: context.appColors.background.elevation1,
         alignment: Alignment.center,
-        child:
-            state.loadFailed
-                ? AppEmptyView(
-                  title: context.localization.coinProductsEmpty,
-                  actionText: context.localization.coinMarketCardAction,
-                  onAction:
-                      () => context.read<CoinProductBloc>().add(
-                        CoinProductEvent.load(productId: productId),
-                      ),
-                )
-                : const LoadingIndicator(size: 32),
+        child: switch (state) {
+          CoinProductState(notFound: true) => AppEmptyView(
+            icon: const CoinIcon(size: 64),
+            title: context.localization.coinNotFound,
+            actionText: context.localization.coinGoToMarket,
+            onAction: () => context.pop(),
+          ),
+          CoinProductState(loadFailed: true) => AppEmptyView(
+            title: context.localization.coinGenericError,
+            actionText: context.localization.coinRetry,
+            onAction:
+                () => context.read<CoinProductBloc>().add(
+                  CoinProductEvent.load(productId: productId),
+                ),
+          ),
+          _ => const LoadingIndicator(size: 32),
+        },
       );
     }
 
+    final description = product.description;
     return Column(
       spacing: 8,
       children: [
@@ -192,25 +175,41 @@ class CoinProductPage extends StatelessWidget {
           ),
           child: CoinProductSummary(product: product),
         ),
-        CoinProductInfo(product: product),
+        if (description != null)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: context.appColors.background.elevation1,
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12,
+              children: [
+                Text(
+                  context.localization.coinAboutProduct,
+                ).h3(color: context.appColors.textIconColor.primary),
+                Text(
+                  description,
+                ).bodyMd(color: context.appColors.textIconColor.secondary),
+              ],
+            ),
+          ),
         const SizedBox(height: 8),
       ],
     );
   }
 
-  void _confirmPurchase(
-    BuildContext context,
-    CoinProductState state,
-    CoinProduct product,
-  ) {
+  void _confirmPurchase(BuildContext context, CoinProductDetail product) {
+    if (!product.canPurchase) return;
     HapticFeedback.lightImpact();
     showActionAlertDialog(
       context,
       title: context.localization.coinPurchaseConfirmTitle,
       message: context.localization.coinPurchaseConfirmMessage(
         product.title,
-        state.quantity,
-        CoinAmountText.format(state.total),
+        CoinAmountText.format(product.price),
       ),
       firstActionText: context.localization.coinConfirm,
       secondActionText: context.localization.cancel,
@@ -220,34 +219,13 @@ class CoinProductPage extends StatelessWidget {
     );
   }
 
-  Future<void> _onPurchased(
-    BuildContext context,
-    List<CoinCoupon> purchased,
-  ) async {
+  Future<void> _onPurchased(BuildContext context, CoinOrder order) async {
     HapticFeedback.mediumImpact();
-    final action = await CoinPurchaseSuccessSheet.show(context);
+    final action = await CoinPurchaseSuccessSheet.show(context, order: order);
     if (!context.mounted) return;
 
-    switch (action) {
-      case CoinPurchaseSuccessAction.showCoupon:
-        if (purchased.length == 1) {
-          context.more.pushCoinCouponDetailPage(coupon: purchased.first);
-        } else {
-          context.more.pushCoinCouponsPage();
-        }
-      case CoinPurchaseSuccessAction.continueShopping:
-        context.pop();
-      case null:
-        break;
+    if (action == CoinPurchaseSuccessAction.showGift) {
+      context.more.pushCoinOrderDetailPage(orderId: order.id, order: order);
     }
   }
-
-  String _failureText(
-    BuildContext context,
-    CoinPurchaseFailure failure,
-  ) => switch (failure) {
-    CoinPurchaseFailure.insufficientBalance =>
-      context.localization.coinErrorInsufficient,
-    CoinPurchaseFailure.outOfStock => context.localization.coinErrorOutOfStock,
-  };
 }

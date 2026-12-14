@@ -8,6 +8,7 @@ class GlobalHandler {
   GlobalHandler._internal();
 
   Function? refreshListener;
+  String? redirectAfterAuth;
   Function? unauthorizedListener;
   bool isBackgroundIsolate = false;
 

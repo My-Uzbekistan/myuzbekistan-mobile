@@ -68,15 +68,13 @@ class FeatureMoreNavExtension {
     );
   }
 
-  Future<void> openUrl(
-    String url, {
-    bool authRequired = false,
-  }) async {
+  Future<void> openUrl(String url, {bool authRequired = false}) async {
     final trimmed = url.trim();
     if (trimmed.isEmpty) return;
 
     final uri = Uri.tryParse(trimmed);
-    final isWebPage = uri != null && (uri.scheme == "http" || uri.scheme == "https");
+    final isWebPage =
+        uri != null && (uri.scheme == "http" || uri.scheme == "https");
     if (!isWebPage) {
       await LauncherUtils.urlLauncher(
         trimmed,
@@ -85,10 +83,7 @@ class FeatureMoreNavExtension {
       return;
     }
 
-    pushWebViewPage(
-      actionUrl: trimmed,
-      authRequired: authRequired,
-    );
+    pushWebViewPage(actionUrl: trimmed, authRequired: authRequired);
   }
 
   void pushPdfViewPage({String? pdfUrl}) {
@@ -109,11 +104,19 @@ class FeatureMoreNavExtension {
     );
   }
 
-  void pushCoinCouponsPage() {
-    _context.pushType(AppNavPath.more.coinCoupons);
+  void pushCoinOrdersPage() {
+    _context.pushType(AppNavPath.more.coinOrders);
   }
 
-  void pushCoinCouponDetailPage({required CoinCoupon coupon}) {
-    _context.pushType(AppNavPath.more.coinCouponDetail, extra: coupon);
+  void pushCoinOrderDetailPage({required int orderId, CoinOrder? order}) {
+    _context.pushType(
+      AppNavPath.more.coinOrderDetail,
+      queryParameters: {"orderId": "$orderId"},
+      extra: order,
+    );
+  }
+
+  void pushCoinHistoryPage() {
+    _context.pushType(AppNavPath.more.coinHistory);
   }
 }

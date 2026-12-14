@@ -2,22 +2,14 @@ part of 'coin_market_bloc.dart';
 
 @freezed
 abstract class CoinMarketState with _$CoinMarketState {
-  const CoinMarketState._();
-
   const factory CoinMarketState({
     @Default([]) List<CoinProduct> products,
-    CoinProductCategory? category,
+    @Default([]) List<CoinPartner> partners,
+    @Default(1) int page,
+    @Default(false) bool hasMore,
     @Default(false) bool isLoading,
+    @Default(false) bool isLoadingMore,
+    @Default(false) bool loadFailed,
     String? errorMessage,
   }) = _CoinMarketState;
-
-  List<CoinProductCategory> get categories =>
-      CoinProductCategory.values
-          .where((category) => products.any((e) => e.category == category))
-          .toList();
-
-  List<CoinProduct> get visibleProducts =>
-      category == null
-          ? products
-          : products.where((e) => e.category == category).toList();
 }

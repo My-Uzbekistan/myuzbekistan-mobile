@@ -1,1 +1,1 @@
-enum CoinPurchaseSuccessAction { showCoupon, continueShopping }
+enum CoinPurchaseSuccessAction { showGift, done }

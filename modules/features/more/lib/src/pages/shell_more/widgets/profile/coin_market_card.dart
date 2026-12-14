@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:more/src/core/extension.dart';
 
 class CoinMarketCard extends StatelessWidget {
-  final int balance;
+  final int? balance;
   final VoidCallback? onTap;
 
   const CoinMarketCard({super.key, required this.balance, this.onTap});
@@ -50,7 +50,10 @@ class CoinMarketCard extends StatelessWidget {
                       height: 36,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [_wordmark(context), _balancePill(context)],
+                        children: [
+                          _wordmark(context),
+                          if (balance != null) _balancePill(context, balance!),
+                        ],
                       ),
                     ),
                     Padding(
@@ -88,7 +91,7 @@ class CoinMarketCard extends StatelessWidget {
     );
   }
 
-  Widget _balancePill(BuildContext context) {
+  Widget _balancePill(BuildContext context, int balance) {
     final white = context.appColors.static.white;
     return Flexible(
       child: Container(

@@ -487,64 +487,95 @@ class FeatureMoreLocalizationsEn extends FeatureMoreLocalizations {
 
   @override
   String get coinMarketCardSubtitle =>
-      'Exchange coins for subscriptions and coupons';
-
-  @override
-  String get coinMarketCardAction => 'Open store';
-
-  @override
-  String get coinMyCoupons => 'My coupons';
-
-  @override
-  String get coinHowToEarn =>
-      'Coins are earned for trips, purchases and activity in the app';
+      'Exchange coins for gifts, promo codes and Premium';
 
   @override
   String get coinYourBalance => 'Your balance';
 
   @override
-  String get coinCategoryAll => 'All';
+  String get coinHowToEarn =>
+      'Pay at partners — coins are credited automatically';
 
   @override
-  String coinCategory(String category) {
-    String _temp0 = intl.Intl.selectLogic(category, {
-      'subscription': 'Subscriptions',
-      'food': 'Food',
-      'travel': 'Travel',
-      'shopping': 'Shopping',
-      'entertainment': 'Entertainment',
-      'other': '',
-    });
-    return '$_temp0';
+  String get coinTotalEarned => 'Earned';
+
+  @override
+  String get coinTotalSpent => 'Spent';
+
+  @override
+  String get coinMyGifts => 'My gifts';
+
+  @override
+  String get coinHistory => 'History';
+
+  @override
+  String get coinHistoryTitle => 'Coin history';
+
+  @override
+  String get coinHistoryEmptyTitle => 'No activity yet';
+
+  @override
+  String get coinHistoryEmptyMessage =>
+      'Coins for payments at partners will appear here';
+
+  @override
+  String get coinToday => 'Today';
+
+  @override
+  String get coinYesterday => 'Yesterday';
+
+  @override
+  String get coinPartnersTitle => 'Where to earn';
+
+  @override
+  String get coinPartnersAll => 'All';
+
+  @override
+  String coinPartnerMinAmount(Object amount) {
+    return 'from $amount UZS';
   }
 
   @override
-  String get coinProductsEmpty => 'No products in this section yet';
+  String get coinGiftsTitle => 'Gifts';
+
+  @override
+  String get coinProductsEmpty => 'No gifts yet';
 
   @override
   String get coinOutOfStock => 'Sold out';
 
   @override
-  String coinLeftCount(Object count) {
-    return '$count left';
+  String get coinLimitReached => 'Limit reached';
+
+  @override
+  String get coinAboutProduct => 'About the gift';
+
+  @override
+  String coinProductType(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'coupon': 'Coupon',
+      'code': 'Promo code',
+      'premium': 'Premium',
+      'other': 'Gift',
+    });
+    return '$_temp0';
   }
 
   @override
-  String get coinAboutProduct => 'About the coupon';
-
-  @override
-  String get coinTerms => 'Terms of use';
-
-  @override
-  String coinValidity(Object days) {
+  String coinCouponValidity(Object days) {
     return 'Valid for $days days after purchase';
   }
 
   @override
-  String get coinBuy => 'Buy';
+  String get coinCouponNoExpiry => 'No expiry';
 
   @override
-  String get coinTotal => 'Total';
+  String coinPremiumDays(Object days) {
+    return '$days days of Premium';
+  }
+
+  @override
+  String get coinGet => 'Get';
 
   @override
   String coinNotEnough(Object amount) {
@@ -552,60 +583,54 @@ class FeatureMoreLocalizationsEn extends FeatureMoreLocalizations {
   }
 
   @override
-  String get coinPurchaseConfirmTitle => 'Confirm purchase';
+  String get coinPurchaseConfirmTitle => 'Confirm';
 
   @override
-  String coinPurchaseConfirmMessage(String title, int quantity, String total) {
-    return '$total coins will be charged for “$title” × $quantity';
+  String coinPurchaseConfirmMessage(Object price, Object title) {
+    return '$price coins will be charged for “$title”';
   }
 
   @override
   String get coinConfirm => 'Confirm';
 
   @override
-  String get coinPurchaseSuccessTitle => 'The coupon is yours!';
+  String get coinPurchaseSuccessTitle => 'The gift is yours!';
 
   @override
-  String get coinPurchaseSuccessMessage =>
-      'The promo code is saved in “My coupons”';
+  String get coinPurchaseSuccessCode => 'The code is also saved in “My gifts”';
 
   @override
-  String get coinShowCoupon => 'View coupon';
+  String coinPurchaseSuccessPremium(Object date) {
+    return 'Premium is active until $date';
+  }
 
   @override
-  String get coinContinueShopping => 'Continue shopping';
+  String get coinDone => 'Done';
 
   @override
-  String get coinErrorInsufficient => 'Not enough coins';
+  String get coinGiftsEmptyTitle => 'No gifts';
 
   @override
-  String get coinErrorOutOfStock => 'The product is sold out';
-
-  @override
-  String get coinCouponsActive => 'Active';
-
-  @override
-  String get coinCouponsArchive => 'Archive';
-
-  @override
-  String get coinCouponsEmptyTitle => 'No coupons';
-
-  @override
-  String get coinCouponsEmptyMessage => 'Get your first coupon in Coin Market';
+  String get coinGiftsEmptyMessage => 'Exchange coins for gifts in Coin Market';
 
   @override
   String get coinGoToMarket => 'Go to Coin Market';
 
   @override
-  String coinCouponStatus(String status) {
+  String coinOrderStatus(String status) {
     String _temp0 = intl.Intl.selectLogic(status, {
       'active': 'Active',
       'used': 'Used',
       'expired': 'Expired',
+      'cancelled': 'Cancelled',
       'other': '',
     });
     return '$_temp0';
   }
+
+  @override
+  String get coinOrderCancelledNote =>
+      'The gift was cancelled, coins were returned to your balance';
 
   @override
   String coinValidUntil(Object date) {
@@ -613,19 +638,31 @@ class FeatureMoreLocalizationsEn extends FeatureMoreLocalizations {
   }
 
   @override
-  String get coinPromoCode => 'Promo code';
+  String coinPremiumUntil(Object date) {
+    return 'Premium until $date';
+  }
+
+  @override
+  String get coinPromoCode => 'Code';
 
   @override
   String get coinCopy => 'Copy';
 
   @override
-  String get coinCopied => 'Promo code copied';
+  String get coinCopied => 'Code copied';
 
   @override
-  String coinPurchasedAt(Object date) {
-    return 'Purchased on $date';
-  }
+  String get coinPurchasedAt => 'Received on';
 
   @override
   String get coinPrice => 'Price';
+
+  @override
+  String get coinNotFound => 'Gift not found';
+
+  @override
+  String get coinGenericError => 'Something went wrong. Please try again';
+
+  @override
+  String get coinRetry => 'Retry';
 }

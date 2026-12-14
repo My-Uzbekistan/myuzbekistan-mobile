@@ -129,35 +129,44 @@ class ShellMorePage extends HookWidget {
                       child: Column(
                         spacing: 16,
                         children: [
-                          ProfilePromoCarousel(
-                            pages: [
-                              if (showPremiumBanner)
-                                PremiumSection(
-                                  isPremium: isPremium,
-                                  activeUntil: moreState.premiumStatus?.endDate,
-                                  onTap:
-                                      () => context.pushType(
-                                        isPremium
-                                            ? AppNavPath.travel.premiumCancelPage
-                                            : AppNavPath
-                                                .travel
-                                                .premiumOnboardingPage,
-                                        extra:
-                                            isPremium
-                                                ? moreState.premiumStatus
-                                                : null,
+                          BlocBuilder<CoinCubit, CoinState>(
+                            buildWhen:
+                                (previous, current) =>
+                                    previous.enabled != current.enabled ||
+                                    previous.points != current.points,
+                            builder:
+                                (context, coin) => ProfilePromoCarousel(
+                                  pages: [
+                                    if (showPremiumBanner)
+                                      PremiumSection(
+                                        isPremium: isPremium,
+                                        activeUntil:
+                                            moreState.premiumStatus?.endDate,
+                                        onTap:
+                                            () => context.pushType(
+                                              isPremium
+                                                  ? AppNavPath
+                                                      .travel
+                                                      .premiumCancelPage
+                                                  : AppNavPath
+                                                      .travel
+                                                      .premiumOnboardingPage,
+                                              extra:
+                                                  isPremium
+                                                      ? moreState.premiumStatus
+                                                      : null,
+                                            ),
                                       ),
+                                    if (coin.enabled)
+                                      CoinMarketCard(
+                                        balance: coin.points,
+                                        onTap:
+                                            () =>
+                                                context.more
+                                                    .pushCoinMarketPage(),
+                                      ),
+                                  ],
                                 ),
-                              BlocBuilder<CoinBalanceCubit, int>(
-                                builder:
-                                    (context, balance) => CoinMarketCard(
-                                      balance: balance,
-                                      onTap:
-                                          () =>
-                                              context.more.pushCoinMarketPage(),
-                                    ),
-                              ),
-                            ],
                           ),
 
                           Column(
@@ -170,13 +179,15 @@ class ShellMorePage extends HookWidget {
                                     ProfileSettingsCell(
                                       icon: Assets.svg.more.fingerprint.svg(),
                                       title: context.localization.security,
-                                      onTap: () => context.more.pushSecurityPage(),
+                                      onTap:
+                                          () => context.more.pushSecurityPage(),
                                     ),
                                   ProfileSettingsCell(
                                     icon: Assets.svg.more.bell.svg(),
                                     title: context.localization.notification,
                                     trailing: AppSwitch(
-                                      isSwitched: moreState.notificationsEnabled,
+                                      isSwitched:
+                                          moreState.notificationsEnabled,
                                       onChanged: (_) {
                                         moreBloc.add(
                                           MoreEvent.checkedNotification(),
@@ -200,15 +211,18 @@ class ShellMorePage extends HookWidget {
                                               localeName,
                                             ),
                                     onTap:
-                                        () => context.more.pushChangeLanguagePage(),
+                                        () =>
+                                            context.more
+                                                .pushChangeLanguagePage(),
                                   ),
                                   ProfileSettingsCell(
                                     icon: Assets.svg.more.palette.svg(),
                                     title: context.localization.theme,
-                                    trailingText: context.localization.themeModes(
-                                      appSettingsState.mode.name,
-                                    ),
-                                    onTap: () => context.more.pushChangeThemePage(),
+                                    trailingText: context.localization
+                                        .themeModes(appSettingsState.mode.name),
+                                    onTap:
+                                        () =>
+                                            context.more.pushChangeThemePage(),
                                   ),
                                   if (userState != null)
                                     ProfileSettingsCell(
@@ -231,7 +245,8 @@ class ShellMorePage extends HookWidget {
                                 children: [
                                   ProfileSettingsCell(
                                     icon: Assets.svg.more.moon.svg(),
-                                    title: context.localization.prayer_time_widget,
+                                    title:
+                                        context.localization.prayer_time_widget,
                                     trailing: AppSwitch(
                                       isSwitched: moreState.prayerWidgetChecked,
                                       onChanged: (_) {
@@ -257,8 +272,8 @@ class ShellMorePage extends HookWidget {
                                     (e) => ProfileSettingsCell(
                                       icon: AppNetworkImage(e.photo ?? ""),
                                       title: e.title.toString(),
-                                      onTap: () =>
-                                          AppLinkRouter.open(e.actionUrl),
+                                      onTap:
+                                          () => AppLinkRouter.open(e.actionUrl),
                                     ),
                                   ),
                                 ],
@@ -277,7 +292,8 @@ class ShellMorePage extends HookWidget {
                                   ),
                                   ProfileSettingsCell(
                                     icon: Assets.svg.more.paperPlane.svg(),
-                                    title: context.localization.emergencyContacts,
+                                    title:
+                                        context.localization.emergencyContacts,
                                     onTap:
                                         () =>
                                             context.more
@@ -295,15 +311,18 @@ class ShellMorePage extends HookWidget {
                                       title: context.localization.deleteAccount,
                                       iconBackgroundColor:
                                           context.appColors.service.iconNeutral,
-                                      onTap: () => _confirmDeleteAccount(context),
+                                      onTap:
+                                          () => _confirmDeleteAccount(context),
                                     ),
                                     ProfileSettingsCell(
                                       icon:
-                                          Assets.svg.more.arrowRightToSquare.svg(),
+                                          Assets.svg.more.arrowRightToSquare
+                                              .svg(),
                                       title: context.localization.logout,
                                       iconBackgroundColor:
                                           context.appColors.colors.red,
-                                      contentColor: context.appColors.colors.red,
+                                      contentColor:
+                                          context.appColors.colors.red,
                                       showChevron: false,
                                       onTap: () => _confirmLogout(context),
                                     ),

@@ -101,14 +101,23 @@ class ProfileHeader extends StatelessWidget {
                   spacing: 8,
                   children: [
                     _editButton(context),
-                    BlocBuilder<CoinBalanceCubit, int>(
-                      builder:
-                          (context, balance) => CoinBalanceChip(
-                            balance: balance,
-                            height: 30,
-                            semanticsLabel: context.localization.coinBalance,
-                            onTap: () => context.more.pushCoinMarketPage(),
-                          ),
+                    BlocBuilder<CoinCubit, CoinState>(
+                      buildWhen:
+                          (previous, current) =>
+                              previous.enabled != current.enabled ||
+                              previous.points != current.points,
+                      builder: (context, coin) {
+                        final points = coin.points;
+                        if (!coin.enabled || points == null) {
+                          return const SizedBox.shrink();
+                        }
+                        return CoinBalanceChip(
+                          balance: points,
+                          height: 30,
+                          semanticsLabel: context.localization.coinBalance,
+                          onTap: () => context.more.pushCoinMarketPage(),
+                        );
+                      },
                     ),
                   ],
                 ),

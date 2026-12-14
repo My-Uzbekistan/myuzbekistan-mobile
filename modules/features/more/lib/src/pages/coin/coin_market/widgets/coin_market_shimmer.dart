@@ -2,18 +2,23 @@ import 'package:component_res/component_res.dart';
 import 'package:flutter/material.dart';
 
 class CoinMarketShimmer extends StatelessWidget {
+  final int crossAxisCount;
   final double tileExtent;
 
-  const CoinMarketShimmer({super.key, required this.tileExtent});
+  const CoinMarketShimmer({
+    super.key,
+    required this.crossAxisCount,
+    required this.tileExtent,
+  });
 
   @override
   Widget build(BuildContext context) {
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       sliver: SliverGrid.builder(
-        itemCount: 6,
+        itemCount: crossAxisCount * 3,
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
+          crossAxisCount: crossAxisCount,
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
           mainAxisExtent: tileExtent,
@@ -31,8 +36,6 @@ class CoinMarketShimmer extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 12),
-                  ShimmerDefaultContainer(height: 12, width: 80, radius: 6),
-                  SizedBox(height: 8),
                   ShimmerDefaultContainer(height: 16, radius: 6),
                   SizedBox(height: 6),
                   ShimmerDefaultContainer(height: 16, width: 96, radius: 6),

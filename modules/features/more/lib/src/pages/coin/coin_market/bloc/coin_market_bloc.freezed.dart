@@ -55,12 +55,12 @@ extension CoinMarketEventPatterns on CoinMarketEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _CoinMarketLoad value)?  load,TResult Function( _CoinMarketSelectCategory value)?  selectCategory,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _CoinMarketLoad value)?  load,TResult Function( _CoinMarketLoadMore value)?  loadMore,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _CoinMarketLoad() when load != null:
-return load(_that);case _CoinMarketSelectCategory() when selectCategory != null:
-return selectCategory(_that);case _:
+return load(_that);case _CoinMarketLoadMore() when loadMore != null:
+return loadMore(_that);case _:
   return orElse();
 
 }
@@ -78,12 +78,12 @@ return selectCategory(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _CoinMarketLoad value)  load,required TResult Function( _CoinMarketSelectCategory value)  selectCategory,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _CoinMarketLoad value)  load,required TResult Function( _CoinMarketLoadMore value)  loadMore,}){
 final _that = this;
 switch (_that) {
 case _CoinMarketLoad():
-return load(_that);case _CoinMarketSelectCategory():
-return selectCategory(_that);case _:
+return load(_that);case _CoinMarketLoadMore():
+return loadMore(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -100,12 +100,12 @@ return selectCategory(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _CoinMarketLoad value)?  load,TResult? Function( _CoinMarketSelectCategory value)?  selectCategory,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _CoinMarketLoad value)?  load,TResult? Function( _CoinMarketLoadMore value)?  loadMore,}){
 final _that = this;
 switch (_that) {
 case _CoinMarketLoad() when load != null:
-return load(_that);case _CoinMarketSelectCategory() when selectCategory != null:
-return selectCategory(_that);case _:
+return load(_that);case _CoinMarketLoadMore() when loadMore != null:
+return loadMore(_that);case _:
   return null;
 
 }
@@ -122,11 +122,11 @@ return selectCategory(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  load,TResult Function( CoinProductCategory? category)?  selectCategory,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  load,TResult Function()?  loadMore,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CoinMarketLoad() when load != null:
-return load();case _CoinMarketSelectCategory() when selectCategory != null:
-return selectCategory(_that.category);case _:
+return load();case _CoinMarketLoadMore() when loadMore != null:
+return loadMore();case _:
   return orElse();
 
 }
@@ -144,11 +144,11 @@ return selectCategory(_that.category);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  load,required TResult Function( CoinProductCategory? category)  selectCategory,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  load,required TResult Function()  loadMore,}) {final _that = this;
 switch (_that) {
 case _CoinMarketLoad():
-return load();case _CoinMarketSelectCategory():
-return selectCategory(_that.category);case _:
+return load();case _CoinMarketLoadMore():
+return loadMore();case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -165,11 +165,11 @@ return selectCategory(_that.category);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  load,TResult? Function( CoinProductCategory? category)?  selectCategory,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  load,TResult? Function()?  loadMore,}) {final _that = this;
 switch (_that) {
 case _CoinMarketLoad() when load != null:
-return load();case _CoinMarketSelectCategory() when selectCategory != null:
-return selectCategory(_that.category);case _:
+return load();case _CoinMarketLoadMore() when loadMore != null:
+return loadMore();case _:
   return null;
 
 }
@@ -212,73 +212,39 @@ String toString() {
 /// @nodoc
 
 
-class _CoinMarketSelectCategory implements CoinMarketEvent {
-   _CoinMarketSelectCategory({this.category});
+class _CoinMarketLoadMore implements CoinMarketEvent {
+   _CoinMarketLoadMore();
   
 
- final  CoinProductCategory? category;
 
-/// Create a copy of CoinMarketEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$CoinMarketSelectCategoryCopyWith<_CoinMarketSelectCategory> get copyWith => __$CoinMarketSelectCategoryCopyWithImpl<_CoinMarketSelectCategory>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoinMarketSelectCategory&&(identical(other.category, category) || other.category == category));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoinMarketLoadMore);
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,category);
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'CoinMarketEvent.selectCategory(category: $category)';
+  return 'CoinMarketEvent.loadMore()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class _$CoinMarketSelectCategoryCopyWith<$Res> implements $CoinMarketEventCopyWith<$Res> {
-  factory _$CoinMarketSelectCategoryCopyWith(_CoinMarketSelectCategory value, $Res Function(_CoinMarketSelectCategory) _then) = __$CoinMarketSelectCategoryCopyWithImpl;
-@useResult
-$Res call({
- CoinProductCategory? category
-});
 
 
-
-
-}
-/// @nodoc
-class __$CoinMarketSelectCategoryCopyWithImpl<$Res>
-    implements _$CoinMarketSelectCategoryCopyWith<$Res> {
-  __$CoinMarketSelectCategoryCopyWithImpl(this._self, this._then);
-
-  final _CoinMarketSelectCategory _self;
-  final $Res Function(_CoinMarketSelectCategory) _then;
-
-/// Create a copy of CoinMarketEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? category = freezed,}) {
-  return _then(_CoinMarketSelectCategory(
-category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as CoinProductCategory?,
-  ));
-}
-
-
-}
 
 /// @nodoc
 mixin _$CoinMarketState {
 
- List<CoinProduct> get products; CoinProductCategory? get category; bool get isLoading; String? get errorMessage;
+ List<CoinProduct> get products; List<CoinPartner> get partners; int get page; bool get hasMore; bool get isLoading; bool get isLoadingMore; bool get loadFailed; String? get errorMessage;
 /// Create a copy of CoinMarketState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -289,16 +255,16 @@ $CoinMarketStateCopyWith<CoinMarketState> get copyWith => _$CoinMarketStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoinMarketState&&const DeepCollectionEquality().equals(other.products, products)&&(identical(other.category, category) || other.category == category)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoinMarketState&&const DeepCollectionEquality().equals(other.products, products)&&const DeepCollectionEquality().equals(other.partners, partners)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.loadFailed, loadFailed) || other.loadFailed == loadFailed)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(products),category,isLoading,errorMessage);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(products),const DeepCollectionEquality().hash(partners),page,hasMore,isLoading,isLoadingMore,loadFailed,errorMessage);
 
 @override
 String toString() {
-  return 'CoinMarketState(products: $products, category: $category, isLoading: $isLoading, errorMessage: $errorMessage)';
+  return 'CoinMarketState(products: $products, partners: $partners, page: $page, hasMore: $hasMore, isLoading: $isLoading, isLoadingMore: $isLoadingMore, loadFailed: $loadFailed, errorMessage: $errorMessage)';
 }
 
 
@@ -309,7 +275,7 @@ abstract mixin class $CoinMarketStateCopyWith<$Res>  {
   factory $CoinMarketStateCopyWith(CoinMarketState value, $Res Function(CoinMarketState) _then) = _$CoinMarketStateCopyWithImpl;
 @useResult
 $Res call({
- List<CoinProduct> products, CoinProductCategory? category, bool isLoading, String? errorMessage
+ List<CoinProduct> products, List<CoinPartner> partners, int page, bool hasMore, bool isLoading, bool isLoadingMore, bool loadFailed, String? errorMessage
 });
 
 
@@ -326,11 +292,15 @@ class _$CoinMarketStateCopyWithImpl<$Res>
 
 /// Create a copy of CoinMarketState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? products = null,Object? category = freezed,Object? isLoading = null,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? products = null,Object? partners = null,Object? page = null,Object? hasMore = null,Object? isLoading = null,Object? isLoadingMore = null,Object? loadFailed = null,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 products: null == products ? _self.products : products // ignore: cast_nullable_to_non_nullable
-as List<CoinProduct>,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as CoinProductCategory?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as List<CoinProduct>,partners: null == partners ? _self.partners : partners // ignore: cast_nullable_to_non_nullable
+as List<CoinPartner>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
+as bool,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,loadFailed: null == loadFailed ? _self.loadFailed : loadFailed // ignore: cast_nullable_to_non_nullable
 as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -417,10 +387,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CoinProduct> products,  CoinProductCategory? category,  bool isLoading,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CoinProduct> products,  List<CoinPartner> partners,  int page,  bool hasMore,  bool isLoading,  bool isLoadingMore,  bool loadFailed,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CoinMarketState() when $default != null:
-return $default(_that.products,_that.category,_that.isLoading,_that.errorMessage);case _:
+return $default(_that.products,_that.partners,_that.page,_that.hasMore,_that.isLoading,_that.isLoadingMore,_that.loadFailed,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -438,10 +408,10 @@ return $default(_that.products,_that.category,_that.isLoading,_that.errorMessage
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CoinProduct> products,  CoinProductCategory? category,  bool isLoading,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CoinProduct> products,  List<CoinPartner> partners,  int page,  bool hasMore,  bool isLoading,  bool isLoadingMore,  bool loadFailed,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _CoinMarketState():
-return $default(_that.products,_that.category,_that.isLoading,_that.errorMessage);case _:
+return $default(_that.products,_that.partners,_that.page,_that.hasMore,_that.isLoading,_that.isLoadingMore,_that.loadFailed,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -458,10 +428,10 @@ return $default(_that.products,_that.category,_that.isLoading,_that.errorMessage
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CoinProduct> products,  CoinProductCategory? category,  bool isLoading,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CoinProduct> products,  List<CoinPartner> partners,  int page,  bool hasMore,  bool isLoading,  bool isLoadingMore,  bool loadFailed,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _CoinMarketState() when $default != null:
-return $default(_that.products,_that.category,_that.isLoading,_that.errorMessage);case _:
+return $default(_that.products,_that.partners,_that.page,_that.hasMore,_that.isLoading,_that.isLoadingMore,_that.loadFailed,_that.errorMessage);case _:
   return null;
 
 }
@@ -472,8 +442,8 @@ return $default(_that.products,_that.category,_that.isLoading,_that.errorMessage
 /// @nodoc
 
 
-class _CoinMarketState extends CoinMarketState {
-  const _CoinMarketState({final  List<CoinProduct> products = const [], this.category, this.isLoading = false, this.errorMessage}): _products = products,super._();
+class _CoinMarketState implements CoinMarketState {
+  const _CoinMarketState({final  List<CoinProduct> products = const [], final  List<CoinPartner> partners = const [], this.page = 1, this.hasMore = false, this.isLoading = false, this.isLoadingMore = false, this.loadFailed = false, this.errorMessage}): _products = products,_partners = partners;
   
 
  final  List<CoinProduct> _products;
@@ -483,8 +453,18 @@ class _CoinMarketState extends CoinMarketState {
   return EqualUnmodifiableListView(_products);
 }
 
-@override final  CoinProductCategory? category;
+ final  List<CoinPartner> _partners;
+@override@JsonKey() List<CoinPartner> get partners {
+  if (_partners is EqualUnmodifiableListView) return _partners;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_partners);
+}
+
+@override@JsonKey() final  int page;
+@override@JsonKey() final  bool hasMore;
 @override@JsonKey() final  bool isLoading;
+@override@JsonKey() final  bool isLoadingMore;
+@override@JsonKey() final  bool loadFailed;
 @override final  String? errorMessage;
 
 /// Create a copy of CoinMarketState
@@ -497,16 +477,16 @@ _$CoinMarketStateCopyWith<_CoinMarketState> get copyWith => __$CoinMarketStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoinMarketState&&const DeepCollectionEquality().equals(other._products, _products)&&(identical(other.category, category) || other.category == category)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoinMarketState&&const DeepCollectionEquality().equals(other._products, _products)&&const DeepCollectionEquality().equals(other._partners, _partners)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.loadFailed, loadFailed) || other.loadFailed == loadFailed)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_products),category,isLoading,errorMessage);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_products),const DeepCollectionEquality().hash(_partners),page,hasMore,isLoading,isLoadingMore,loadFailed,errorMessage);
 
 @override
 String toString() {
-  return 'CoinMarketState(products: $products, category: $category, isLoading: $isLoading, errorMessage: $errorMessage)';
+  return 'CoinMarketState(products: $products, partners: $partners, page: $page, hasMore: $hasMore, isLoading: $isLoading, isLoadingMore: $isLoadingMore, loadFailed: $loadFailed, errorMessage: $errorMessage)';
 }
 
 
@@ -517,7 +497,7 @@ abstract mixin class _$CoinMarketStateCopyWith<$Res> implements $CoinMarketState
   factory _$CoinMarketStateCopyWith(_CoinMarketState value, $Res Function(_CoinMarketState) _then) = __$CoinMarketStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<CoinProduct> products, CoinProductCategory? category, bool isLoading, String? errorMessage
+ List<CoinProduct> products, List<CoinPartner> partners, int page, bool hasMore, bool isLoading, bool isLoadingMore, bool loadFailed, String? errorMessage
 });
 
 
@@ -534,11 +514,15 @@ class __$CoinMarketStateCopyWithImpl<$Res>
 
 /// Create a copy of CoinMarketState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? products = null,Object? category = freezed,Object? isLoading = null,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? products = null,Object? partners = null,Object? page = null,Object? hasMore = null,Object? isLoading = null,Object? isLoadingMore = null,Object? loadFailed = null,Object? errorMessage = freezed,}) {
   return _then(_CoinMarketState(
 products: null == products ? _self._products : products // ignore: cast_nullable_to_non_nullable
-as List<CoinProduct>,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as CoinProductCategory?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as List<CoinProduct>,partners: null == partners ? _self._partners : partners // ignore: cast_nullable_to_non_nullable
+as List<CoinPartner>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
+as bool,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,loadFailed: null == loadFailed ? _self.loadFailed : loadFailed // ignore: cast_nullable_to_non_nullable
 as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
