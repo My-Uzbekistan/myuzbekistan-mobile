@@ -214,6 +214,11 @@ mixin FeatureTravelRouter {
     GoRoute(
       path: AppNavPath.travel.travelDetail.path,
       name: AppNavPath.travel.travelDetail.name,
+      redirect: (context, state) {
+        final contentId = parseInt(state.uri.queryParameters["contentId"]);
+        if (contentId != null || state.extra is ContentDetail) return null;
+        return AppNavPath.travel.notifications.path;
+      },
       pageBuilder: (context, state) {
         final contentId =
             parseInt(state.uri.queryParameters["contentId"]) ?? 0;

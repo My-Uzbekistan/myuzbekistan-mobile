@@ -88,21 +88,18 @@ abstract class AppLinkRouter {
         ? path.substring(0, path.length - 1)
         : path;
     final routePath = _aliases[trimmed] ?? trimmed;
-    final regionId = _regionIdOf(routePath, uri);
-    if (regionId != null) {
-      return _location(AppNavPath.travel.travelHome, {'regionId': '$regionId'});
+    if (_isUnsupported(routePath, uri)) {
+      return AppNavPath.travel.notifications.path;
     }
     return uri.hasQuery ? '$routePath?${uri.query}' : routePath;
   }
 
-  static int? _regionIdOf(String path, Uri uri) {
-    final segments = path.split('/').where((e) => e.isNotEmpty).toList();
-    if (segments.length == 2 && segments.first == 'region') {
-      return parseInt(segments.last);
+  static bool _isUnsupported(String path, Uri uri) {
+    if (path.split('/').where((e) => e.isNotEmpty).firstOrNull == 'region') {
+      return true;
     }
-    if (path != AppNavPath.travel.travelDetail.path) return null;
-    if (uri.queryParameters.containsKey('contentId')) return null;
-    return parseInt(uri.queryParameters['regionId']);
+    if (path != AppNavPath.travel.travelDetail.path) return false;
+    return parseInt(uri.queryParameters['contentId']) == null;
   }
 
   static String shareLink(

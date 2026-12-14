@@ -43,13 +43,6 @@ class HomeScreen extends HookWidget {
       });
       return null;
     }, []);
-    final regionId = parseInt(
-      GoRouterState.of(context).uri.queryParameters["regionId"],
-    );
-    useEffect(() {
-      if (regionId != null) bloc.add(HomeBlocEvent.changeRegion(regionId));
-      return null;
-    }, [regionId]);
     var completerRef = useRef<Completer<void>?>(null);
 
     return BlocListener<OnboardingBloc, OnboardingState>(

@@ -84,11 +84,19 @@ void main() {
     );
     expect(
       AppLinkRouter.locationOf(Uri.parse('https://myuzb.uz/region/7')),
-      '/home?regionId=7',
+      '/notifications',
     );
     expect(
       AppLinkRouter.locationOf(Uri.parse('https://myuzb.uz/detail?regionId=7')),
-      '/home?regionId=7',
+      '/notifications',
+    );
+    expect(
+      AppLinkRouter.locationOf(Uri.parse('https://myuzb.uz/detail?contentId=abc')),
+      '/notifications',
+    );
+    expect(
+      AppLinkRouter.locationOf(Uri.parse('https://myuzb.uz/detail?contentId=12')),
+      '/detail?contentId=12',
     );
     expect(
       AppLinkRouter.locationOf(
